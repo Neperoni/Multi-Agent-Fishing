@@ -21,7 +21,7 @@ GAME_HOW = "median"
 FILE_PATH = "datasets/gebco_2026_n55.0_s35.0_w-135.0_e-118.0.nc"
 PORTS_PATH = "datasets/ports.json"
 RESOLUTION = 1.0
-COASTAL_SUBSET = {"lon_min": -126.0, "lon_max": -122.0, "lat_min": 42.0, "lat_max": 50.0}
+COASTAL_SUBSET = {"lon_min": -126.0, "lon_max": -123.0, "lat_min": 42.0, "lat_max": 48.0}
 BIOMASS_SEED = 42
 
 FISHING_COLOR = (255, 204, 0)

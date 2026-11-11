@@ -17,7 +17,7 @@ from multiagent_fishing.rendering import MapViewerRenderer, Camera
 FILE_PATH = "datasets/gebco_2026_n55.0_s35.0_w-135.0_e-118.0.nc"
 PORTS_PATH = "datasets/ports.json"
 RESOLUTION = 1.0
-COASTAL_SUBSET = {"lon_min": -126.0, "lon_max": -122.0, "lat_min": 42.0, "lat_max": 50.0}
+COASTAL_SUBSET = {"lon_min": -126.0, "lon_max": -123.0, "lat_min": 42.0, "lat_max": 48.0}
 BIOMASS_SEED = 42
 
 FISHING_COLOR = (255, 204, 0)
@@ -215,7 +215,7 @@ def run(env, boat_views, map_view, max_frames=None):
 
 def main():
     pygame.init()
-    pygame.display.set_mode((900, 900), pygame.RESIZABLE)
+    pygame.display.set_mode((800, 800), pygame.RESIZABLE)
     pygame.display.set_caption("MARL Fishing Environment")
 
     print("Loading data via package MapGenerator...")
@@ -229,8 +229,8 @@ def main():
     boat_views = []
 
     #Spawn initial fleet randomly at ports
-    num_poachers = 12
-    num_patrols = 5
+    num_poachers = 6
+    num_patrols = 3
 
     for _ in range(num_poachers):
         spawn_random_vessel(env, boat_views, is_poacher=True)

@@ -39,7 +39,7 @@ class PoacherVessel(SimulationVessel):
     def __init__(self, name: str, start_x: float, start_y: float, home_port_id, start_heading: float = 0.0):
         super().__init__(name, max_speed_kmh=20.0, start_x=start_x, start_y=start_y, start_heading=start_heading)
         self.cargo = 0.0          
-        self.max_cargo = 50.0     
+        self.max_cargo = 100.0     
         self.is_caught = False    
         self.home_x = start_x
         self.home_y = start_y

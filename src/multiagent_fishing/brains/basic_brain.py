@@ -1,8 +1,12 @@
 # multiagent_fishing/brains/basic_brains.py
 import math
 import random
+from typing import Any
 
-from multiagent_fishing.brains.abstract_brain import AbstractBrain
+from jax import Array
+
+from multiagent_fishing.brains.abstract_brain import AbstractBrain, BrainOutput
+from multiagent_fishing.jax_sim.env import EnvConfig, EnvState
 from multiagent_fishing.simulation.observation import Observation
 from multiagent_fishing.simulation.vessels import Role
 from multiagent_fishing.world import Layers
@@ -77,6 +81,8 @@ class BasicPoacherBrain(AbstractBrain):
     Requires vessel.home_port_id.
     """
 
+    def get_action_jax(self, params: Any, state: EnvState, cfg: EnvConfig, rng: Array) -> BrainOutput:
+        return super().get_action_jax(params, state, cfg, rng)
 
     #follows fish gradient to try and find more fish
     #if it gets above some threshold it starts fishing
@@ -206,3 +212,6 @@ class BasicPatrolBrain(AbstractBrain):
 
         # 3. --- DEFAULT STATE: CRUISE STRAIGHT ---
         return (vessel.current_heading, 1.0)
+
+    def get_action_jax(self, params: Any, state: EnvState, cfg: EnvConfig, rng: Array) -> BrainOutput:
+        return super().get_action_jax(params, state, cfg, rng)
