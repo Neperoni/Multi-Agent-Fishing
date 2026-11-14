@@ -4,6 +4,9 @@
 
 <img width="360" height="272" alt="cat_waving" src="https://github.com/user-attachments/assets/fa226d6d-997c-4e22-b1ab-da336e7ed1da" />
 
+Proposal video:
+https://youtu.be/5GxwH0rLSBs
+
 ---
 
 # 🌊 MARL Fishing Simulator Setup Guide
