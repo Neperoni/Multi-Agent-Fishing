@@ -165,8 +165,12 @@ class GameStore:
         last = self.frames["after"]          # true state at the end of the game
         return {
             "steps": int(t - s + 1),
-            "fish": float(last["poachers.cargo"][t, e].sum()),
-            "catches": int(last["poachers.caught"][t, e].sum()),
+            # fish landed at home ports this game (older files: fish on board at the end)
+            "fish": float(last["poachers.landed"][t, e].sum()) if "poachers.landed" in last
+                    else float(last["poachers.cargo"][t, e].sum()),
+            # newer files count captures per boat (boats respawn); older files have a cumulative caught flag
+            "catches": int(last["poachers.captures"][t, e].sum()) if "poachers.captures" in last
+                       else int(last["poachers.caught"][t, e].sum()),
             "survivors": int(last["poachers.active"][t, e].sum()),
         }
 

@@ -71,3 +71,61 @@ def make_rollout_fn(env: FishingEnv, nets: Dict[str, AbstractBrain], num_envs: i
         return traj
 
     return jax.jit(rollout)
+
+
+def make_training_rollout_fn(env: FishingEnv, nets: Dict[str, AbstractBrain], num_envs: int, horizon: int):
+    """Like make_rollout_fn, but for training.
+
+    Differences:
+      * It takes the game states to start from and returns the states it ended
+        on, so games carry on across calls instead of restarting every
+        `horizon` steps.
+      * Each transition also stores the brains' raw actions, which PPO needs
+        to re-score its own samples.
+
+    Returns (reset_fn, rollout_fn):
+      reset_fn(key) -> states                         shape (num_envs, ...)
+      rollout_fn(params, states, key) -> (states, traj)
+    """
+
+    def reset(key: jax.Array) -> EnvState:
+        return jax.vmap(env.reset)(jax.random.split(key, num_envs))
+
+    def _where_done(done, fresh, nxt):
+        def pick(f, n):
+            d = done.reshape(done.shape + (1,) * (n.ndim - done.ndim))
+            return jnp.where(d, f, n)
+        return jax.tree_util.tree_map(pick, fresh, nxt)
+
+    def rollout(params: dict, states: EnvState, key: jax.Array):
+        def one_step(states_t, key_t):
+            k_act, k_env = jax.random.split(key_t)
+            actions, log_probs, raw_actions = {}, {}, {}
+            for name, k_team in zip(TEAMS, jax.random.split(k_act, len(TEAMS))):
+                batched = jax.vmap(nets[name].get_action_jax, in_axes=(None, 0, None, 0))
+                out = batched(params[name], states_t, env.cfg, jax.random.split(k_team, num_envs))
+                actions[name] = out.action
+                log_probs[name] = out.log_prob
+                raw_actions[name] = out.raw_action      # None for hand-coded brains
+
+            s_next, rewards, done, info = jax.vmap(env.step)(states_t, actions)
+            fresh = jax.vmap(env.reset)(jax.random.split(k_env, num_envs))
+            next_states = _where_done(done, fresh, s_next)
+
+            transition = {
+                "state": states_t,
+                "next_state": s_next,
+                "actions": actions,
+                "raw_actions": raw_actions,
+                "log_probs": log_probs,
+                "rewards": rewards,
+                "done": done,
+                "caught": info["caught"],
+                "info": info,           # landed, harvested, empty_stops per step
+            }
+            return next_states, transition
+
+        final_states, traj = jax.lax.scan(one_step, states, jax.random.split(key, horizon))
+        return final_states, traj
+
+    return jax.jit(reset), jax.jit(rollout)

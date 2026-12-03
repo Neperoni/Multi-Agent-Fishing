@@ -3,6 +3,7 @@ MARL fishing replay viewer (pygame)
 Plays back a pre-simulated game from a GameStore file.
 """
 import bisect
+import sys
 
 import numpy as np
 import pygame
@@ -14,7 +15,9 @@ from multiagent_fishing.jax_sim.game_store import GameStore
 # =========================================================================
 # CONFIG
 # =========================================================================
-STORE_PATH = "datasets/jax_runs/generation_001.npz"
+# Pass a file on the command line to replay something else, e.g.
+#   uv run tools/jax_playback.py datasets/jax_runs/ppo.npz
+STORE_PATH = sys.argv[1] if len(sys.argv) > 1 else "datasets/jax_runs/generation_001.npz"
 GAME_METRIC = "fish"
 GAME_HOW = "median"
 
@@ -70,7 +73,13 @@ class ReplayLog:
 
         caught = self.frames["poachers.caught"].astype(bool)
         for t, k in np.argwhere(caught[1:] & ~caught[:-1]):
-            events.append((int(t) + 1, f"ALERT: {self.poacher_names[k]} captured!"))
+            events.append((int(t) + 1, f"ALERT: {self.poacher_names[k]} captured! Catch seized, respawned at a new port"))
+
+        if "poachers.landed" in self.frames:
+            landed = self.frames["poachers.landed"]
+            for t, k in np.argwhere(landed[1:] > landed[:-1] + 1e-6):
+                amount = landed[t + 1, k] - landed[t, k]
+                events.append((int(t) + 1, f"{self.poacher_names[k]} landed {amount:.1f} fish at home port"))
 
         for prefix, names in (("poachers", self.poacher_names), ("patrols", self.patrol_names)):
             active = self.frames[f"{prefix}.active"].astype(bool)

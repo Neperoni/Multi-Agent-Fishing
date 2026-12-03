@@ -8,10 +8,13 @@ authors = [
 requires-python = ">=3.11"
 dependencies = [
     "dearpygui>=2.3.1",
+    "flax>=0.12.8",
+    "jax>=0.10.2",
     "matplotlib>=3.11.2",
     "netcdf4>=1.7.4",
     "numpy>=2.4.6",
     "opensimplex>=0.4.5.1",
+    "optax>=0.2.9",
     "pygame-ce>=2.5.8",
     "scikit-fmm>=2025.6.23",
     "scikit-image>=0.26.0",
