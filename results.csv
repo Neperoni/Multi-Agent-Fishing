@@ -1,0 +1,8 @@
+label,poacher,patrol,num_poachers,num_patrols,catch_penalty,capture_reward,empty_stop_penalty,games,fish landed mean,fish caught mean,captures mean,empty stops mean,landings mean,fisher reward mean,patrol reward mean,fish landed sd,fish caught sd,captures sd,empty stops sd,landings sd,fisher reward sd,patrol reward sd
+learned fish vs basic,checkpoints/fish/iter_0400.pkl,basic,6,3,10.0,10.0,2.0,32,588.439,635.578,7.875,28.344,99.906,509.689,-566.377,92.359,97.776,5.177,18.389,17.798,108.367,101.379
+basic vs learned patrol,basic,checkpoints/patrol/iter_0400.pkl,6,3,10.0,10.0,2.0,32,792.251,952.939,13.469,1.469,15.812,657.564,-660.501,80.548,84.705,7.053,1.714,1.609,113.313,112.546
+basic vs learned patrol (v2),basic,checkpoints/patrol2/iter_0250.pkl,6,3,10.0,10.0,2.0,32,804.787,967.157,13.156,2.0,16.062,673.224,-677.224,100.199,91.865,7.124,1.984,1.999,127.943,126.482
+learned vs learned,checkpoints/both/iter_0400.pkl,checkpoints/both/iter_0400.pkl,6,3,10.0,10.0,2.0,32,295.813,319.615,11.531,3.781,70.875,180.5,-188.063,87.563,87.254,3.316,4.075,13.69,90.106,95.335
+learned-vs-learned fish vs basic,checkpoints/both/iter_0400.pkl,basic,6,3,10.0,10.0,2.0,32,268.363,303.638,2.625,83.656,25.469,242.113,-409.426,133.634,143.757,2.433,60.766,10.94,133.944,146.727
+basic vs learned-vs-learned patrol,basic,checkpoints/both/iter_0400.pkl,6,3,10.0,10.0,2.0,32,278.585,897.286,51.625,4.656,5.562,-237.665,228.353,187.443,63.251,20.919,10.928,3.741,382.452,391.353
+basic vs learned patrol (seed 1),basic,checkpoints/patrol3/iter_0400.pkl,6,3,10.0,10.0,2.0,32,137.727,785.932,180.438,12.719,2.75,-1666.648,1641.211,116.838,92.725,27.884,3.81,2.332,351.402,348.568
