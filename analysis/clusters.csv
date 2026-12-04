@@ -1,0 +1,4 @@
+type,trips,hours,max_dist_km,fish,fishing_share,times_seen,capture_rate,share of basic trips,share of learned trips,share of learned patrol trips
+1,2368,12.88,26.52,1.68,0.76,0.85,0.784,0.366,0.416,0.533
+2,242,74.91,29.89,48.69,0.94,2.43,0.004,0.477,0.005,0.015
+3,2244,6.32,26.92,0.34,0.18,1.16,0.725,0.157,0.579,0.452
