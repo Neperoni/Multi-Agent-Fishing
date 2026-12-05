@@ -77,6 +77,27 @@ Add `--dry-run` to list the runs first and `--seeds 0 1 2` to repeat each combin
 that is stopped can be restarted with the same command; finished runs are skipped. A summary
 table of fish landed and captures per combination is printed at the end.
 
+### Ablations
+
+`tools/ablation.py` trains the full method and versions with one piece removed, on a
+representative setup (default 6 fishing boats vs 3 patrols) with several seeds (default 0 1 2):
+
+| Variant | What is removed |
+|---|---|
+| `full` | nothing |
+| `no_comm` | communication: teammates share no sightings and don't know each other's positions |
+| `no_S` | the patrols' penalty for stopping an empty boat (S = 0 during training) |
+
+```bash
+uv run tools/ablation.py                        # 9 training runs
+uv run tools/ablation.py --setups 6x3 12x3      # a second setup
+```
+
+All variants are scored in the standard game (S = 2), against scripted opponents, against each
+other, and in cross-play against the full method's teams (same seed), which isolates the effect
+on each team. Results go to `sweeps/ablation/results.csv`, with a summary of mean ± spread across
+seeds printed at the end.
+
 Other training options: `--resume`, `--run-name`, `--max-cargo` (default 100), `--dock-radius`
 (default 5 km), `--lr`, `--ent-coef` (default 0.003), `--team-reward`, `--homing`, `--shaping`
 (see Training aids).
