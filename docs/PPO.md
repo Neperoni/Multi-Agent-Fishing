@@ -53,9 +53,29 @@ uv run tools/evaluate.py ... --csv results.csv --label "6v3 default"            
 | Experiment | Options (same for train_ppo.py and evaluate.py) |
 |---|---|
 | Number of agents / ratio | `--num-poachers 6 --num-patrols 3` |
-| Risk tolerance | `--catch-penalty` (C, fishing boat caught with fish), `--capture-reward` (patrol reward per capture), `--empty-stop-penalty` (S) |
+| Risk tolerance, fishing boats | `--risk` (R: a caught boat also loses R × the fish on board; below 1 = bolder, above 1 = more cautious), `--catch-penalty` (C, fixed penalty when caught with fish) |
+| Risk tolerance, patrols | `--empty-stop-penalty` (S) against `--capture-reward` (C): a higher S/C makes patrols more careful about whom they stop |
 | Landing rewards | `--landing-reward` (F per fish landed), `--landing-penalty` (patrols pay this × fish landed) |
 | Communication ablation | `--no-communication` (train_ppo.py only) |
+
+### Grid sweeps
+
+`tools/sweep.py` trains both teams together for every combination of settings, then plays four
+pairings for each (basic vs basic, learned vs basic, basic vs learned, learned vs learned) and
+writes one row per pairing to `sweeps/<name>/results.csv`. Every setting takes a list of values:
+
+```bash
+# number of boats and the ratio between the teams (9 runs)
+uv run tools/sweep.py --name boats --num-poachers 4 8 12 --num-patrols 2 3 4
+
+# risk tolerance: fishing boats (R, with C = 0 so the penalty is exactly -R x fish on board)
+# against patrols (S/C, with the capture reward fixed at 10) (12 runs)
+uv run tools/sweep.py --name risk --catch-penalty 0 --risk 0.5 1 2 --empty-stop-penalty 0 2 5 10
+```
+
+Add `--dry-run` to list the runs first and `--seeds 0 1 2` to repeat each combination. A sweep
+that is stopped can be restarted with the same command; finished runs are skipped. A summary
+table of fish landed and captures per combination is printed at the end.
 
 Other training options: `--resume`, `--run-name`, `--max-cargo` (default 100), `--dock-radius`
 (default 5 km), `--lr`, `--ent-coef` (default 0.003), `--team-reward`, `--homing`, `--shaping`
@@ -82,13 +102,13 @@ Outputs: `checkpoints/<run>/iter_XXXX.pkl` (weights), `checkpoints/<run>/log.csv
   equally between patrols).
 - **Patrols** sail at up to 45 km/h. A patrol within `catch_radius_km` (2 km) of a fishing boat
   stops it:
-  - with fish on board: fishing team −C, the patrol gets +reward, the catch is seized, and the
+  - with fish on board: fishing team −(C + R × fish on board), the patrol gets +reward, the catch is seized, and the
     boat respawns at a random port, which becomes its new home port;
   - with an empty hold: the boat carries on and the patrol pays −S (once per encounter, not
     every step they stay close).
 - **Land and map edge.** A boat that would move onto land or off the map stays where it is for
   that step. Boats never leave the game; a game always runs to `max_steps`.
-- **Defaults:** F = 1, C = 10, capture reward = 10, S = 2.
+- **Defaults:** F = 1, C = 10, R = 0, capture reward = 10, S = 2.
 
 State fields added for these rules: `poachers.home_port`, `home_x`, `home_y`, `landed` (fish
 landed this step), `captures` (per boat this game) and `caught` (True on the step a boat is

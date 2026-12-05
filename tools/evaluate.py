@@ -17,6 +17,7 @@ Numbers reported (mean and standard deviation over games, each game is --steps l
     fish caught       fish taken from the sea (landed or not)
     captures          fishing boats stopped with fish on board (the patrols' goal)
     empty stops       fishing boats stopped with an empty hold (patrol penalty)
+    fish seized       fish on board of boats when they were caught
     landings          trips that ended with fish landed
     fisher / patrol reward    team rewards under the game rules
 """
@@ -68,6 +69,7 @@ def parse_args():
     a.add_argument("--dock-radius", type=float, default=5.0)
     a.add_argument("--catch-penalty", type=float, default=10.0)
     a.add_argument("--capture-reward", type=float, default=10.0)
+    a.add_argument("--risk", type=float, default=0.0, help="R: fishing boats also lose R x (fish on board) when caught")
     a.add_argument("--empty-stop-penalty", type=float, default=2.0)
     a.add_argument("--landing-reward", type=float, default=1.0)
     a.add_argument("--landing-penalty", type=float, default=1.0)
@@ -99,7 +101,7 @@ def main():
     map_data = JaxMap.from_numpy_map(generator.generate_map(RESOLUTION, COASTAL_SUBSET, biomass_seed=BIOMASS_SEED))
     env_cfg = EnvConfig(num_poachers=args.num_poachers, num_patrols=args.num_patrols, max_steps=args.steps,
                         poacher_max_cargo=args.max_cargo, dock_radius_km=args.dock_radius,
-                        reward_caught=args.catch_penalty, reward_apprehension=args.capture_reward,
+                        reward_caught=args.catch_penalty, risk_r=args.risk, reward_apprehension=args.capture_reward,
                         penalty_empty_stop=args.empty_stop_penalty, reward_cargo=args.landing_reward,
                         patrol_landing_penalty=args.landing_penalty)
     env = FishingEnv(cfg=env_cfg, map_data=map_data)
@@ -119,6 +121,7 @@ def main():
         "fish caught": info["harvested"].sum(axis=(0, 2)),
         "captures": info["caught"].sum(axis=(0, 2)),
         "empty stops": info["empty_stops"].sum(axis=(0, 2)),
+        "fish seized": info["seized"].sum(axis=(0, 2)),
         "landings": (info["landed"] > 0).sum(axis=(0, 2)),
         "fisher reward": traj["rewards"][POACHER].sum(axis=(0, 2)),
         "patrol reward": traj["rewards"][PATROL].sum(axis=(0, 2)),
@@ -133,17 +136,25 @@ def main():
 
     if args.csv:
         path = Path(args.csv)
-        new = not path.exists()
-        with open(path, "a", newline="") as f:
-            w = csv.writer(f)
-            cols = list(per_game)
-            if new:
-                w.writerow(["label", "poacher", "patrol", "num_poachers", "num_patrols", "catch_penalty",
-                            "capture_reward", "empty_stop_penalty", "games"]
-                           + [f"{c} mean" for c in cols] + [f"{c} sd" for c in cols])
-            w.writerow([args.label, args.poacher, args.patrol, args.num_poachers, args.num_patrols,
-                        args.catch_penalty, args.capture_reward, args.empty_stop_penalty, args.games]
-                       + [round(per_game[c].mean(), 3) for c in cols] + [round(per_game[c].std(), 3) for c in cols])
+        cols = list(per_game)
+        row = {"label": args.label, "poacher": args.poacher, "patrol": args.patrol,
+               "num_poachers": args.num_poachers, "num_patrols": args.num_patrols,
+               "catch_penalty": args.catch_penalty, "risk": args.risk, "capture_reward": args.capture_reward,
+               "empty_stop_penalty": args.empty_stop_penalty, "games": args.games}
+        row.update({f"{c} mean": round(per_game[c].mean(), 3) for c in cols})
+        row.update({f"{c} sd": round(per_game[c].std(), 3) for c in cols})
+        fields, rows = list(row), []
+        if path.exists():
+            # keep earlier rows; if this file was written with fewer columns, add the new ones (blank)
+            with open(path, newline="") as f:
+                old = csv.DictReader(f)
+                rows = list(old)
+                fields = list(old.fieldnames or []) + [k for k in row if k not in (old.fieldnames or [])]
+        rows.append(row)
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields, restval="")
+            w.writeheader()
+            w.writerows(rows)
         print(f"\nAppended to {path}")
 
     if args.save:

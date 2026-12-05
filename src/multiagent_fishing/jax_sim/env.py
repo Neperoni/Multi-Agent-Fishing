@@ -25,6 +25,8 @@ class EnvConfig(NamedTuple):
     # ---- Rewards
     reward_cargo: float = 1.0           # fishing team: + per unit of fish landed at the home port (F)
     reward_caught: float = 10.0         # fishing team: - when caught with fish on board (C)
+    risk_r: float = 0.0                 # fishing team: extra - R x F when caught with F fish on board (risk tolerance;
+                                        # R < 1 = boats take more risks, R > 1 = boats take fewer; 0 = off)
     reward_apprehension: float = 10.0   # patrol team: + per capture
     penalty_empty_stop: float = 2.0     # patrol team: - for stopping a boat with no fish on board (S)
     patrol_landing_penalty: float = 1.0 # patrol team: - this x the fish landed whenever a fishing boat lands (F)
@@ -71,7 +73,7 @@ class FishingEnv:
       * A boat within `dock_radius_km` of its home port lands all its fish:
         fishing team +F, patrol team -F (F = fish landed).
       * A patrol within `catch_radius_km` of a fishing boat stops it. With fish on
-        board the boat is caught: fishing team -C, patrol team +reward, the catch is
+        board the boat is caught: fishing team -(C + R x fish on board), patrol team +reward, the catch is
         seized and the boat respawns at a random port, which becomes its new home
         port. With no fish on board it is released and the patrol team pays -S.
       * Boats are never removed: land and the map edge block movement for that step.
@@ -188,6 +190,7 @@ class FishingEnv:
         py = jnp.where(caught_now, home_y, py)
         p_speed = jnp.where(caught_now, 0.0, p_speed)
         fishing = jnp.where(caught_now, False, fishing)
+        seized = jnp.where(caught_now, cargo, 0.0)          # fish on board when caught
         cargo = jnp.where(caught_now, 0.0, cargo)
         captures = p.captures + caught_now.astype(jnp.int32)
         detained = jnp.where(caught_now, cfg.detain_steps, jnp.maximum(p.detained - 1, 0))
@@ -195,7 +198,8 @@ class FishingEnv:
         # ---- Economy System
         r_poacher = (cfg.reward_cargo * landed_now
                      + cfg.reward_harvest * harvested
-                     - cfg.reward_caught * caught_now)
+                     - cfg.reward_caught * caught_now
+                     - cfg.risk_r * cfg.reward_cargo * seized)
         counts = jnp.zeros(cfg.num_patrols).at[by_patrol].add(caught_now.astype(jnp.float32))
         landing_cost = cfg.patrol_landing_penalty * cfg.reward_cargo * landed_now.sum() / cfg.num_patrols
         r_patrol = (cfg.reward_apprehension * counts
@@ -212,7 +216,8 @@ class FishingEnv:
             patrols=PatrolState(qx, qy, q_heading, q_speed, q_active),
             key=key,
         )
-        info = {"caught": caught_now, "landed": landed_now, "harvested": harvested, "empty_stops": empty_stops}
+        info = {"caught": caught_now, "landed": landed_now, "harvested": harvested, "empty_stops": empty_stops,
+                "seized": seized}
         return new_state, {POACHER: r_poacher, PATROL: r_patrol}, done, info
 
     def _norm_xy(self, x, y):

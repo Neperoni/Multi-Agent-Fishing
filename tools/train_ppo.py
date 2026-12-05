@@ -59,6 +59,8 @@ def parse_args():
     # Rewards / risk tolerance
     a.add_argument("--catch-penalty", type=float, default=10.0, help="C: fishing team penalty when caught with fish")
     a.add_argument("--capture-reward", type=float, default=10.0, help="patrol team reward per capture")
+    a.add_argument("--risk", type=float, default=0.0,
+                   help="R: fishing boats also lose R x (fish on board) when caught. <1 = bolder, >1 = more cautious, 0 = off")
     a.add_argument("--empty-stop-penalty", type=float, default=2.0, help="S: patrol team penalty for stopping an empty boat")
     a.add_argument("--landing-reward", type=float, default=1.0, help="F scale: fishing team reward per unit of fish landed")
     a.add_argument("--landing-penalty", type=float, default=1.0, help="patrol team pays this x the fish landed")
@@ -79,6 +81,7 @@ def parse_args():
     a.add_argument("--ent-coef", type=float, default=0.003, help="exploration bonus")
     a.add_argument("--team-reward", action="store_true", help="every boat learns from its team's total reward")
     a.add_argument("--save-every", type=int, default=50)
+    a.add_argument("--no-record", action="store_true", help="skip recording games for playback at the end")
     a.add_argument("--resume", default=None, help="checkpoint .pkl to continue from")
     a.add_argument("--seed", type=int, default=0)
     return a.parse_args()
@@ -96,7 +99,7 @@ def main():
     map_data = JaxMap.from_numpy_map(generator.generate_map(RESOLUTION, COASTAL_SUBSET, biomass_seed=BIOMASS_SEED))
     env_cfg = EnvConfig(num_poachers=args.num_poachers, num_patrols=args.num_patrols,
                         max_steps=args.max_steps, poacher_max_cargo=args.max_cargo, dock_radius_km=args.dock_radius,
-                        reward_caught=args.catch_penalty, reward_apprehension=args.capture_reward,
+                        reward_caught=args.catch_penalty, risk_r=args.risk, reward_apprehension=args.capture_reward,
                         penalty_empty_stop=args.empty_stop_penalty, reward_cargo=args.landing_reward,
                         patrol_landing_penalty=args.landing_penalty, reward_harvest=args.harvest_reward)
     env = FishingEnv(cfg=env_cfg, map_data=map_data)
@@ -213,6 +216,8 @@ def main():
     print(f"Training log: {log_path}")
 
     # ------------------------------------------------------------ games for playback
+    if args.no_record:
+        return
     print("Recording games with the final agents...")
     record = make_rollout_fn(env, nets, num_envs=16, horizon=args.max_steps)
     key, k = jax.random.split(key)
