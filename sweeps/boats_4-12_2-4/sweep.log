@@ -3004,3 +3004,1024 @@ Patrols:       checkpoints/boats/f12_p4_s2/iter_0400.pkl   (4 boats)
   patrol reward      -370.1  +/-   151.8   per game
 
 Appended to sweeps/boats/results.csv
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f4_p2_s0 --num-poachers 4 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f4_p3_s0 --num-poachers 4 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f4_p4_s0 --num-poachers 4 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 5 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f5_p2 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f5_p2_s0 --num-poachers 5 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 5 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f5_p3 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f5_p3_s0 --num-poachers 5 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 5 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f5_p4 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f5_p4_s0 --num-poachers 5 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 6 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f6_p2 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f6_p2_s0 --num-poachers 6 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 6 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f6_p3 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f6_p3_s0 --num-poachers 6 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 6 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f6_p4 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f6_p4_s0 --num-poachers 6 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 7 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f7_p2 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f7_p2_s0 --num-poachers 7 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 7 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f7_p3 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f7_p3_s0 --num-poachers 7 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 7 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f7_p4 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f7_p4_s0 --num-poachers 7 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f8_p2_s0 --num-poachers 8 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f8_p3_s0 --num-poachers 8 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f8_p4_s0 --num-poachers 8 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 9 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f9_p2 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f9_p2_s0 --num-poachers 9 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 9 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f9_p3 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f9_p3_s0 --num-poachers 9 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 9 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f9_p4 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f9_p4_s0 --num-poachers 9 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 10 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f10_p2 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f10_p2_s0 --num-poachers 10 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 10 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f10_p3 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f10_p3_s0 --num-poachers 10 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 10 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f10_p4 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f10_p4_s0 --num-poachers 10 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 11 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f11_p2 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f11_p2_s0 --num-poachers 11 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 11 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f11_p3 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f11_p3_s0 --num-poachers 11 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 11 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\results.csv --label f11_p4 | basic vs basic
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\evaluate.py", line 28, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f11_p4_s0 --num-poachers 11 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f12_p2_s0 --num-poachers 12 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f12_p3_s0 --num-poachers 12 --num-patrols 3 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ D:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f12_p4_s0 --num-poachers 12 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 25, in <module>
+    import jaxlib as jaxlib
+ModuleNotFoundError: No module named 'jaxlib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 24, in <module>
+    import jax
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\__init__.py", line 39, in <module>
+    from jax import config as _config_module
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\config.py", line 15, in <module>
+    from jax._src.config import config as _deprecated_config  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\config.py", line 28, in <module>
+    from jax._src import lib
+  File "D:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\lib\__init__.py", line 27, in <module>
+    raise ModuleNotFoundError(
+ModuleNotFoundError: jax requires jaxlib to be installed. See https://github.com/google/jax#installation for installation instructions.
+
+$ d:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f4_p2_s0 --num-poachers 4 --num-patrols 2 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+JAX devices: [CpuDevice(id=0)]
+Loading map...
+Learning teams: ['poacher', 'patrol'] | communication: True
+iter    1 | 3,503 steps/s | landed/1k 2.9 | captures/1k 0.64 | empty stops/1k 4.24 | poacher: ent 3.45 kl 0.0027 | patrol: ent 2.76 kl 0.0021
+iter   10 | 8,553 steps/s | landed/1k 17.1 | captures/1k 3.81 | empty stops/1k 18.10 | poacher: ent 3.44 kl 0.0023 | patrol: ent 2.73 kl 0.0025
+Traceback (most recent call last):
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 233, in <module>
+    main()
+  File "D:\GithubProjects\Multi-Agent-Fishing\tools\train_ppo.py", line 180, in main
+    row.update({f"{team}_{name}": float(v) for name, v in m.items()})
+                                  ^^^^^^^^
+  File "d:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\array.py", line 340, in __float__
+    return self._value.__float__()
+           ^^^^^^^^^^^
+  File "d:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "d:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Exception ignored in atexit callback: <function clean_up at 0x000001E46AC5DBC0>
+Traceback (most recent call last):
+  File "d:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\api.py", line 2895, in clean_up
+    clear_backends(_crash=True)
+  File "d:\GithubProjects\Multi-Agent-Fishing\.venv\Lib\site-packages\jax\_src\api.py", line 2875, in clear_backends
+    pjit._cpp_pjit_cache_explicit_attributes.clear()
+KeyboardInterrupt: 

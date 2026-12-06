@@ -1,0 +1,124 @@
+
+$ d:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol basic --games 32 --num-poachers 11 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\parts\f11_p4.csv --label f11_p4 | basic vs basic
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+Loading map...
+
+Fishing boats: basic   (11 boats)
+Patrols:       basic   (4 boats)
+32 games x 1000 steps
+
+  fish landed        1249.3  +/-   155.5   per game
+  fish caught        1741.7  +/-    96.3   per game
+  captures             16.2  +/-     7.3   per game
+  empty stops          18.8  +/-    57.9   per game
+  fish seized         241.7  +/-   146.3   per game
+  landings             24.9  +/-     3.1   per game
+  fisher reward      1007.6  +/-   282.3   per game
+  patrol reward     -1124.4  +/-   205.6   per game
+
+Appended to sweeps\boats\parts\f11_p4.csv
+
+$ d:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name boats/f11_p4_s0 --num-poachers 11 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 400 --num-envs 256 --horizon 128 --save-every 400 --no-record
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+JAX devices: [CpuDevice(id=0)]
+Loading map...
+Learning teams: ['poacher', 'patrol'] | communication: True
+iter    1 | 501 steps/s | landed/1k 6.6 | captures/1k 3.45 | empty stops/1k 23.28 | poacher: ent 3.45 kl 0.0016 | patrol: ent 2.75 kl 0.0024
+iter   10 | 1,612 steps/s | landed/1k 66.3 | captures/1k 8.54 | empty stops/1k 51.39 | poacher: ent 3.51 kl 0.0018 | patrol: ent 2.73 kl 0.0033
+iter   20 | 2,143 steps/s | landed/1k 21.1 | captures/1k 0.00 | empty stops/1k 0.37 | poacher: ent 3.53 kl 0.0016 | patrol: ent 2.71 kl 0.0015
+iter   30 | 2,405 steps/s | landed/1k 113.7 | captures/1k 0.82 | empty stops/1k 1.22 | poacher: ent 3.47 kl 0.0033 | patrol: ent 2.71 kl 0.0019
+iter   40 | 2,560 steps/s | landed/1k 338.8 | captures/1k 21.42 | empty stops/1k 28.35 | poacher: ent 3.16 kl 0.0035 | patrol: ent 2.61 kl 0.0025
+iter   50 | 2,664 steps/s | landed/1k 602.7 | captures/1k 20.60 | empty stops/1k 44.98 | poacher: ent 2.86 kl 0.0029 | patrol: ent 2.51 kl 0.0027
+iter   60 | 2,841 steps/s | landed/1k 758.1 | captures/1k 23.71 | empty stops/1k 27.04 | poacher: ent 2.63 kl 0.0029 | patrol: ent 2.42 kl 0.0025
+iter   70 | 2,982 steps/s | landed/1k 845.2 | captures/1k 29.21 | empty stops/1k 27.71 | poacher: ent 2.44 kl 0.0028 | patrol: ent 2.34 kl 0.0031
+iter   80 | 3,097 steps/s | landed/1k 693.8 | captures/1k 46.69 | empty stops/1k 44.71 | poacher: ent 2.36 kl 0.0026 | patrol: ent 2.17 kl 0.0026
+iter   90 | 3,188 steps/s | landed/1k 730.1 | captures/1k 54.17 | empty stops/1k 55.05 | poacher: ent 2.28 kl 0.0025 | patrol: ent 2.01 kl 0.0028
+iter  100 | 3,264 steps/s | landed/1k 732.0 | captures/1k 65.16 | empty stops/1k 58.04 | poacher: ent 2.18 kl 0.0028 | patrol: ent 1.85 kl 0.0026
+iter  110 | 3,332 steps/s | landed/1k 791.5 | captures/1k 65.03 | empty stops/1k 50.26 | poacher: ent 2.10 kl 0.0031 | patrol: ent 1.70 kl 0.0030
+iter  120 | 3,373 steps/s | landed/1k 798.9 | captures/1k 75.59 | empty stops/1k 55.45 | poacher: ent 2.04 kl 0.0026 | patrol: ent 1.55 kl 0.0030
+iter  130 | 3,359 steps/s | landed/1k 823.3 | captures/1k 72.17 | empty stops/1k 57.80 | poacher: ent 1.98 kl 0.0027 | patrol: ent 1.40 kl 0.0029
+iter  140 | 3,348 steps/s | landed/1k 868.0 | captures/1k 75.74 | empty stops/1k 60.21 | poacher: ent 1.93 kl 0.0028 | patrol: ent 1.25 kl 0.0029
+iter  150 | 3,330 steps/s | landed/1k 835.9 | captures/1k 76.84 | empty stops/1k 61.00 | poacher: ent 1.86 kl 0.0026 | patrol: ent 1.10 kl 0.0032
+iter  160 | 3,370 steps/s | landed/1k 851.6 | captures/1k 75.07 | empty stops/1k 55.15 | poacher: ent 1.80 kl 0.0026 | patrol: ent 0.98 kl 0.0033
+iter  170 | 3,408 steps/s | landed/1k 849.0 | captures/1k 79.50 | empty stops/1k 59.78 | poacher: ent 1.76 kl 0.0026 | patrol: ent 0.86 kl 0.0032
+iter  180 | 3,443 steps/s | landed/1k 848.3 | captures/1k 88.59 | empty stops/1k 62.53 | poacher: ent 1.70 kl 0.0029 | patrol: ent 0.76 kl 0.0044
+iter  190 | 3,473 steps/s | landed/1k 838.0 | captures/1k 89.90 | empty stops/1k 58.38 | poacher: ent 1.64 kl 0.0028 | patrol: ent 0.64 kl 0.0036
+iter  200 | 3,518 steps/s | landed/1k 861.8 | captures/1k 89.02 | empty stops/1k 60.61 | poacher: ent 1.57 kl 0.0024 | patrol: ent 0.54 kl 0.0037
+iter  210 | 3,559 steps/s | landed/1k 866.8 | captures/1k 89.78 | empty stops/1k 58.23 | poacher: ent 1.53 kl 0.0027 | patrol: ent 0.42 kl 0.0038
+iter  220 | 3,577 steps/s | landed/1k 893.6 | captures/1k 99.30 | empty stops/1k 57.31 | poacher: ent 1.48 kl 0.0035 | patrol: ent 0.33 kl 0.0036
+iter  230 | 3,585 steps/s | landed/1k 890.7 | captures/1k 89.72 | empty stops/1k 58.72 | poacher: ent 1.43 kl 0.0028 | patrol: ent 0.21 kl 0.0046
+iter  240 | 3,593 steps/s | landed/1k 908.5 | captures/1k 105.44 | empty stops/1k 61.40 | poacher: ent 1.41 kl 0.0029 | patrol: ent 0.10 kl 0.0038
+iter  250 | 3,593 steps/s | landed/1k 918.0 | captures/1k 107.57 | empty stops/1k 52.19 | poacher: ent 1.37 kl 0.0026 | patrol: ent 0.00 kl 0.0038
+iter  260 | 3,583 steps/s | landed/1k 905.8 | captures/1k 114.01 | empty stops/1k 51.61 | poacher: ent 1.33 kl 0.0033 | patrol: ent -0.09 kl 0.0040
+iter  270 | 3,554 steps/s | landed/1k 936.1 | captures/1k 101.26 | empty stops/1k 55.94 | poacher: ent 1.29 kl 0.0032 | patrol: ent -0.19 kl 0.0039
+iter  280 | 3,526 steps/s | landed/1k 920.2 | captures/1k 111.63 | empty stops/1k 57.13 | poacher: ent 1.26 kl 0.0036 | patrol: ent -0.27 kl 0.0039
+iter  290 | 3,501 steps/s | landed/1k 885.9 | captures/1k 105.59 | empty stops/1k 54.08 | poacher: ent 1.22 kl 0.0028 | patrol: ent -0.36 kl 0.0035
+iter  300 | 3,477 steps/s | landed/1k 925.0 | captures/1k 107.33 | empty stops/1k 54.57 | poacher: ent 1.20 kl 0.0046 | patrol: ent -0.47 kl 0.0046
+iter  310 | 3,458 steps/s | landed/1k 915.3 | captures/1k 121.77 | empty stops/1k 58.14 | poacher: ent 1.14 kl 0.0031 | patrol: ent -0.56 kl 0.0042
+iter  320 | 3,439 steps/s | landed/1k 933.4 | captures/1k 125.92 | empty stops/1k 59.88 | poacher: ent 1.13 kl 0.0029 | patrol: ent -0.65 kl 0.0044
+iter  330 | 3,420 steps/s | landed/1k 888.5 | captures/1k 133.09 | empty stops/1k 64.42 | poacher: ent 1.09 kl 0.0033 | patrol: ent -0.72 kl 0.0039
+iter  340 | 3,404 steps/s | landed/1k 928.3 | captures/1k 127.90 | empty stops/1k 58.41 | poacher: ent 1.05 kl 0.0035 | patrol: ent -0.82 kl 0.0041
+iter  350 | 3,387 steps/s | landed/1k 910.9 | captures/1k 142.40 | empty stops/1k 62.35 | poacher: ent 1.03 kl 0.0039 | patrol: ent -0.89 kl 0.0043
+iter  360 | 3,374 steps/s | landed/1k 917.6 | captures/1k 144.38 | empty stops/1k 62.41 | poacher: ent 1.00 kl 0.0033 | patrol: ent -0.97 kl 0.0045
+iter  370 | 3,360 steps/s | landed/1k 923.4 | captures/1k 145.60 | empty stops/1k 59.30 | poacher: ent 0.96 kl 0.0037 | patrol: ent -1.05 kl 0.0052
+iter  380 | 3,347 steps/s | landed/1k 907.2 | captures/1k 135.35 | empty stops/1k 65.55 | poacher: ent 0.94 kl 0.0030 | patrol: ent -1.11 kl 0.0045
+iter  390 | 3,336 steps/s | landed/1k 914.5 | captures/1k 140.23 | empty stops/1k 64.30 | poacher: ent 0.91 kl 0.0036 | patrol: ent -1.17 kl 0.0042
+iter  400 | 3,323 steps/s | landed/1k 904.7 | captures/1k 142.91 | empty stops/1k 66.89 | poacher: ent 0.88 kl 0.0042 | patrol: ent -1.23 kl 0.0048
+Training log: checkpoints\boats\f11_p4_s0\log.csv
+
+$ d:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher checkpoints\boats\f11_p4_s0\iter_0400.pkl --patrol basic --games 32 --num-poachers 11 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\parts\f11_p4.csv --label f11_p4 | learned vs basic | seed 0
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+Loading map...
+
+Fishing boats: checkpoints\boats\f11_p4_s0\iter_0400.pkl   (11 boats)
+Patrols:       basic   (4 boats)
+32 games x 1000 steps
+
+  fish landed         741.5  +/-    73.5   per game
+  fish caught         778.8  +/-    70.7   per game
+  captures             75.8  +/-    14.4   per game
+  empty stops         143.2  +/-    30.9   per game
+  fish seized          28.3  +/-     6.3   per game
+  landings            417.1  +/-    36.6   per game
+  fisher reward       713.2  +/-    76.6   per game
+  patrol reward      -269.7  +/-   192.9   per game
+
+Appended to sweeps\boats\parts\f11_p4.csv
+
+$ d:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher basic --patrol checkpoints\boats\f11_p4_s0\iter_0400.pkl --games 32 --num-poachers 11 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\parts\f11_p4.csv --label f11_p4 | basic vs learned | seed 0
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+Loading map...
+
+Fishing boats: basic   (11 boats)
+Patrols:       checkpoints\boats\f11_p4_s0\iter_0400.pkl   (4 boats)
+32 games x 1000 steps
+
+  fish landed         548.1  +/-   459.7   per game
+  fish caught        1656.3  +/-   138.6   per game
+  captures            156.8  +/-    74.8   per game
+  empty stops          18.0  +/-    16.5   per game
+  fish seized         892.6  +/-   444.5   per game
+  landings             10.9  +/-     9.2   per game
+  fisher reward      -344.5  +/-   890.3   per game
+  patrol reward       984.0  +/-  1192.4   per game
+
+Appended to sweeps\boats\parts\f11_p4.csv
+
+$ d:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher checkpoints\boats\f11_p4_s0\iter_0400.pkl --patrol checkpoints\boats\f11_p4_s0\iter_0400.pkl --games 32 --num-poachers 11 --num-patrols 4 --catch-penalty 0 --risk 1 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\boats\parts\f11_p4.csv --label f11_p4 | learned vs learned | seed 0
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+Loading map...
+
+Fishing boats: checkpoints\boats\f11_p4_s0\iter_0400.pkl   (11 boats)
+Patrols:       checkpoints\boats\f11_p4_s0\iter_0400.pkl   (4 boats)
+32 games x 1000 steps
+
+  fish landed         907.4  +/-    44.3   per game
+  fish caught         977.8  +/-    40.5   per game
+  captures            147.7  +/-    14.3   per game
+  empty stops          71.9  +/-    14.3   per game
+  fish seized          55.7  +/-     9.4   per game
+  landings            337.8  +/-    11.4   per game
+  fisher reward       851.7  +/-    49.4   per game
+  patrol reward       426.0  +/-   159.6   per game
+
+Appended to sweeps\boats\parts\f11_p4.csv
