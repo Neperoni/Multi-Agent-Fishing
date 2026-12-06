@@ -3,14 +3,15 @@ Grid sweeps: train both teams together for every combination of settings, then
 evaluate each combination against the scripted (basic) brains.
 
 Every setting takes a list of values; the sweep runs every combination.
+Combinations run in parallel: --jobs sets how many training processes run at once.
 
 Run from the repo root:
 
-    # number of boats and the ratio between the teams
-    uv run tools/sweep.py --name boats --num-poachers 4 6 8 12 --num-patrols 2 3 4 6
+    # fishing boats (4-12) x patrols (2-4), 4 combinations at a time
+    uv run tools/sweep.py --name boats --jobs 4
 
     # risk tolerance: fishing boats (R) x patrols (empty-stop penalty S against capture reward C)
-    uv run tools/sweep.py --name risk --catch-penalty 0 --risk 0.5 1 2 --empty-stop-penalty 0 2 5 10
+    uv run tools/sweep.py --name risk --jobs 4 --catch-penalty 0 --risk 0.5 1 2 --empty-stop-penalty 0 2 5 10
 
     uv run tools/sweep.py ... --dry-run      # list the runs and stop
     uv run tools/sweep.py ... --seeds 0 1 2  # repeat every combination with several seeds
@@ -22,10 +23,16 @@ For each combination the sweep:
        learned vs basic    learned fishing boats against scripted patrols
        basic vs learned    scripted fishing boats against learned patrols
        learned vs learned  both learned teams
-     and appends one row per pairing to sweeps/<name>/results.csv.
+     and writes one row per pairing to sweeps/<name>/results.csv.
+
+Files written:
+  sweeps/<name>/parts/<combination>.csv   results for one combination (written while running)
+  sweeps/<name>/logs/<combination>.log    output for one combination
+  sweeps/<name>/results.csv               all combinations, merged at the end
+  sweeps/<name>/sweep.log                 sweep-level messages
 
 A sweep can be stopped and started again with the same command: combinations that
-already have a checkpoint are not retrained, and pairings already in the results
+already have a checkpoint are not retrained, and pairings already in their results
 file are not replayed. Use --retrain to start over.
 
 Rewards (see jax_sim/env.py):
@@ -35,17 +42,19 @@ Rewards (see jax_sim/env.py):
 import argparse
 import csv
 import itertools
+import os
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 PAIRINGS = ("basic vs basic", "learned vs basic", "basic vs learned", "learned vs learned")
 
 # sweep option -> (train_ppo/evaluate flag, default)
 SETTINGS = {
-    "num_poachers": ("--num-poachers", [6]),
-    "num_patrols": ("--num-patrols", [3]),
+    "num_poachers": ("--num-poachers", list(range(4, 13))),   # 4, 5, ..., 12
+    "num_patrols": ("--num-patrols", [2, 3, 4]),
     "catch_penalty": ("--catch-penalty", [10.0]),
     "risk": ("--risk", [0.0]),
     "capture_reward": ("--capture-reward", [10.0]),
@@ -63,8 +72,10 @@ def fmt(v):
 def parse_args():
     a = argparse.ArgumentParser(description="Train and evaluate every combination of settings.")
     a.add_argument("--name", required=True, help="name of this sweep (folder under sweeps/ and checkpoints/)")
-    a.add_argument("--num-poachers", type=int, nargs="+", default=SETTINGS["num_poachers"][1])
-    a.add_argument("--num-patrols", type=int, nargs="+", default=SETTINGS["num_patrols"][1])
+    a.add_argument("--num-poachers", type=int, nargs="+", default=SETTINGS["num_poachers"][1],
+                   help="number of fishing boats (default: 4 to 12)")
+    a.add_argument("--num-patrols", type=int, nargs="+", default=SETTINGS["num_patrols"][1],
+                   help="number of patrol boats (default: 2 3 4)")
     a.add_argument("--catch-penalty", type=float, nargs="+", default=SETTINGS["catch_penalty"][1],
                    help="C: fixed penalty for a fishing boat caught with fish")
     a.add_argument("--risk", type=float, nargs="+", default=SETTINGS["risk"][1],
@@ -76,6 +87,8 @@ def parse_args():
     a.add_argument("--landing-penalty", type=float, nargs="+", default=SETTINGS["landing_penalty"][1],
                    help="patrols pay this x fish landed")
     a.add_argument("--seeds", type=int, nargs="+", default=[0])
+    a.add_argument("--jobs", type=int, default=2,
+                   help="combinations to run at the same time (each gets an equal share of CPU threads)")
     a.add_argument("--iterations", type=int, default=400)
     a.add_argument("--num-envs", type=int, default=256)
     a.add_argument("--horizon", type=int, default=128)
@@ -85,19 +98,90 @@ def parse_args():
     return a.parse_args()
 
 
-def run(cmd, log):
+def run(cmd, log, env=None):
     with open(log, "a") as f:
         f.write("\n$ " + " ".join(cmd) + "\n")
         f.flush()
-        p = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT)
+        p = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, env=env)
     return p.returncode
 
 
-def done_pairings(results):
-    if not results.exists():
+def done_labels(path):
+    if not path.exists():
         return set()
-    with open(results, newline="") as f:
+    with open(path, newline="") as f:
         return {r["label"] for r in csv.DictReader(f)}
+
+
+def run_combo(c, names, varied, args, out, py, threads):
+    """Train and evaluate one combination (all its seeds). Runs in a worker thread."""
+    flags = []
+    for n in names:
+        flags += [SETTINGS[n][0], fmt(c[n])]
+    tag = "_".join(f"{SHORT[n]}{fmt(c[n])}" for n in names if n in varied) or "default"
+
+    part = out / "parts" / f"{tag}.csv"
+    log = out / "logs" / f"{tag}.log"
+    part.parent.mkdir(parents=True, exist_ok=True)
+    log.parent.mkdir(parents=True, exist_ok=True)
+
+    # Limit each process's CPU threads so the jobs don't fight over cores.
+    env = os.environ.copy()
+    env["OMP_NUM_THREADS"] = str(threads)
+
+    failures = []
+
+    # scripted vs scripted needs no training; once per combination
+    label0 = f"{tag} | basic vs basic"
+    if label0 not in done_labels(part):
+        run([py, "tools/evaluate.py", "--poacher", "basic", "--patrol", "basic", "--games", str(args.games),
+             *flags, "--csv", str(part), "--label", label0], log, env)
+
+    for seed in args.seeds:
+        run_name = f"{args.name}/{tag}_s{seed}"
+        ck = Path("checkpoints") / run_name / f"iter_{args.iterations:04d}.pkl"
+
+        if args.retrain or not ck.exists():
+            code = run([py, "tools/train_ppo.py", "--run-name", run_name, *flags,
+                        "--seed", str(seed), "--iterations", str(args.iterations),
+                        "--num-envs", str(args.num_envs), "--horizon", str(args.horizon),
+                        "--save-every", str(args.iterations), "--no-record"], log, env)
+            if code != 0 or not ck.exists():
+                failures.append(f"{run_name} (training)")
+                continue
+
+        for pairing in PAIRINGS[1:]:
+            label = f"{tag} | {pairing} | seed {seed}"
+            if label in done_labels(part):
+                continue
+            poacher = str(ck) if pairing.startswith("learned") else "basic"
+            patrol = str(ck) if pairing.endswith("learned") else "basic"
+            code = run([py, "tools/evaluate.py", "--poacher", poacher, "--patrol", patrol,
+                        "--games", str(args.games), *flags, "--csv", str(part), "--label", label], log, env)
+            if code != 0:
+                failures.append(f"{run_name} {pairing}")
+
+    return tag, failures
+
+
+def merge(out):
+    """Combine the per-combination result files into results.csv."""
+    parts = sorted((out / "parts").glob("*.csv"))
+    results = out / "results.csv"
+    header, rows = None, []
+    for p in parts:
+        with open(p, newline="") as f:
+            r = csv.DictReader(f)
+            if header is None:
+                header = r.fieldnames
+            rows += list(r)
+    if header is None:
+        return results
+    with open(results, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=header)
+        w.writeheader()
+        w.writerows(rows)
+    return results
 
 
 def main():
@@ -108,12 +192,9 @@ def main():
     combos = [dict(zip(names, c)) for c in itertools.product(*grid)]
 
     out = Path("sweeps") / args.name
-    ck_root = Path("checkpoints") / args.name
-    results = out / "results.csv"
-    log = out / "sweep.log"
-
     print(f"Sweep '{args.name}': {len(combos)} combinations x {len(args.seeds)} seed(s) "
           f"= {len(combos) * len(args.seeds)} training runs, varying {', '.join(varied) or 'nothing'}")
+    print(f"Running {args.jobs} at a time")
     for c in combos:
         print("  " + ", ".join(f"{n}={fmt(c[n])}" for n in names))
     if args.dry_run:
@@ -121,57 +202,28 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     py = sys.executable
+    threads = max(1, (os.cpu_count() or 1) // args.jobs)
+    print(f"CPU threads per job: {threads}")
     t_start = time.time()
-    total = len(combos) * len(args.seeds)
-    k = 0
-    failures = []
-    for c in combos:
-        flags = []
-        for n in names:
-            flags += [SETTINGS[n][0], fmt(c[n])]
-        tag = "_".join(f"{SHORT[n]}{fmt(c[n])}" for n in names if n in varied) or "default"
+    all_failures = []
 
-        # scripted vs scripted needs no training; once per combination
-        seen = done_pairings(results)
-        label0 = f"{tag} | basic vs basic"
-        if label0 not in seen:
-            run([py, "tools/evaluate.py", "--poacher", "basic", "--patrol", "basic", "--games", str(args.games),
-                 *flags, "--csv", str(results), "--label", label0], log)
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        futures = {pool.submit(run_combo, c, names, varied, args, out, py, threads): c for c in combos}
+        done = 0
+        for fut in as_completed(futures):
+            done += 1
+            try:
+                tag, failures = fut.result()
+            except Exception as e:
+                tag, failures = str(futures[fut]), [f"exception: {e}"]
+            elapsed = (time.time() - t_start) / 60
+            print(f"[{done}/{len(combos)}] finished {tag} ({elapsed:.0f} min elapsed)", flush=True)
+            all_failures += failures
 
-        for seed in args.seeds:
-            k += 1
-            run_name = f"{args.name}/{tag}_s{seed}"
-            ck = Path("checkpoints") / run_name / f"iter_{args.iterations:04d}.pkl"
-            elapsed = time.time() - t_start
-            eta = "" if k == 1 else f", about {elapsed / (k - 1) * (total - k + 1) / 60:.0f} min left"
-            print(f"[{k}/{total}] {tag} seed {seed}{eta}", flush=True)
-
-            if args.retrain or not ck.exists():
-                code = run([py, "tools/train_ppo.py", "--run-name", run_name, *flags,
-                            "--seed", str(seed), "--iterations", str(args.iterations),
-                            "--num-envs", str(args.num_envs), "--horizon", str(args.horizon),
-                            "--save-every", str(args.iterations), "--no-record"], log)
-                if code != 0 or not ck.exists():
-                    print(f"  training failed; see {log}")
-                    failures.append(run_name)
-                    continue
-
-            seen = done_pairings(results)
-            for pairing in PAIRINGS[1:]:
-                label = f"{tag} | {pairing} | seed {seed}"
-                if label in seen:
-                    continue
-                poacher = str(ck) if pairing.startswith("learned") else "basic"
-                patrol = str(ck) if pairing.endswith("learned") else "basic"
-                code = run([py, "tools/evaluate.py", "--poacher", poacher, "--patrol", patrol,
-                            "--games", str(args.games), *flags, "--csv", str(results), "--label", label], log)
-                if code != 0:
-                    print(f"  evaluation '{pairing}' failed; see {log}")
-                    failures.append(f"{run_name} {pairing}")
-
+    results = merge(out)
     print(f"\nDone in {(time.time() - t_start) / 60:.0f} min. Results: {results}")
-    if failures:
-        print("Failed: " + "; ".join(failures))
+    if all_failures:
+        print("Failed (see sweeps/%s/logs/): " % args.name + "; ".join(all_failures))
     summarise(results, varied)
 
 

@@ -1,0 +1,5 @@
+label,poacher,patrol,num_poachers,num_patrols,catch_penalty,risk,capture_reward,empty_stop_penalty,games,fish landed mean,fish caught mean,captures mean,empty stops mean,fish seized mean,landings mean,fisher reward mean,patrol reward mean,fish landed sd,fish caught sd,captures sd,empty stops sd,fish seized sd,landings sd,fisher reward sd,patrol reward sd
+f4_p2 | basic vs basic,basic,basic,4,2,0.0,1.0,10.0,2.0,32,444.639,634.826,6.125,2.344,101.833,8.875,342.806,-388.076,82.788,59.577,4.56,2.545,77.558,1.654,147.407,111.913
+f4_p2 | learned vs basic | seed 0,checkpoints\boats\f4_p2_s0\iter_0400.pkl,basic,4,2,0.0,1.0,10.0,2.0,32,0.0,0.002,0.031,14.812,0.001,0.0,-0.001,-29.312,0.0,0.011,0.174,16.561,0.005,0.0,0.005,33.278
+f4_p2 | basic vs learned | seed 0,basic,checkpoints\boats\f4_p2_s0\iter_0400.pkl,4,2,0.0,1.0,10.0,2.0,32,532.287,629.09,0.0,0.062,0.0,10.625,532.287,-532.412,51.238,60.2,0.0,0.348,0.0,1.023,51.238,51.289
+f4_p2 | learned vs learned | seed 0,checkpoints\boats\f4_p2_s0\iter_0400.pkl,checkpoints\boats\f4_p2_s0\iter_0400.pkl,4,2,0.0,1.0,10.0,2.0,32,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
