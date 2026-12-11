@@ -1,0 +1,127 @@
+
+$ d:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/train_ppo.py --run-name maximum_fish/f6_p3_C0_R0_cap10_S2_L1_s0 --num-poachers 6 --num-patrols 3 --catch-penalty 0 --risk 0 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --seed 0 --iterations 1000 --num-envs 256 --horizon 128 --save-every 1000 --no-record --resume checkpoints/long/f6_p3_C0_R1_cap10_S2_L1_s0/iter_2000.pkl
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+JAX devices: [CpuDevice(id=0)]
+Loading map...
+Learning teams: ['poacher', 'patrol'] | communication: True
+iter    1 | 3,065 steps/s | landed/1k 418.3 | captures/1k 121.06 | empty stops/1k 40.77 | poacher: ent -0.14 kl 0.1463 | patrol: ent -6.02 kl 0.1646
+iter   10 | 7,246 steps/s | landed/1k 539.9 | captures/1k 104.68 | empty stops/1k 38.76 | poacher: ent -0.14 kl 0.0107 | patrol: ent -6.00 kl 0.0178
+iter   20 | 7,710 steps/s | landed/1k 548.3 | captures/1k 101.93 | empty stops/1k 35.40 | poacher: ent -0.16 kl 0.0129 | patrol: ent -6.01 kl 0.0134
+iter   30 | 7,916 steps/s | landed/1k 536.6 | captures/1k 103.06 | empty stops/1k 38.27 | poacher: ent -0.17 kl 0.0115 | patrol: ent -6.01 kl 0.0232
+iter   40 | 8,020 steps/s | landed/1k 534.1 | captures/1k 106.51 | empty stops/1k 37.32 | poacher: ent -0.17 kl 0.0215 | patrol: ent -6.00 kl 0.0154
+iter   50 | 8,086 steps/s | landed/1k 539.9 | captures/1k 103.76 | empty stops/1k 33.48 | poacher: ent -0.18 kl 0.0121 | patrol: ent -5.99 kl 0.0208
+iter   60 | 8,064 steps/s | landed/1k 536.5 | captures/1k 104.46 | empty stops/1k 35.25 | poacher: ent -0.20 kl 0.0111 | patrol: ent -5.98 kl 0.0175
+iter   70 | 8,063 steps/s | landed/1k 536.8 | captures/1k 105.38 | empty stops/1k 33.20 | poacher: ent -0.20 kl 0.0206 | patrol: ent -5.98 kl 0.0232
+iter   80 | 8,063 steps/s | landed/1k 532.5 | captures/1k 104.64 | empty stops/1k 35.55 | poacher: ent -0.18 kl 0.0284 | patrol: ent -5.98 kl 0.0190
+iter   90 | 8,063 steps/s | landed/1k 544.7 | captures/1k 103.15 | empty stops/1k 33.97 | poacher: ent -0.19 kl 0.0186 | patrol: ent -5.98 kl 0.0178
+iter  100 | 8,088 steps/s | landed/1k 544.1 | captures/1k 102.23 | empty stops/1k 31.62 | poacher: ent -0.19 kl 0.0227 | patrol: ent -5.99 kl 0.0130
+iter  110 | 8,109 steps/s | landed/1k 524.2 | captures/1k 107.67 | empty stops/1k 32.47 | poacher: ent -0.20 kl 0.0102 | patrol: ent -5.99 kl 0.0161
+iter  120 | 8,120 steps/s | landed/1k 533.2 | captures/1k 107.18 | empty stops/1k 33.81 | poacher: ent -0.22 kl 0.0130 | patrol: ent -5.99 kl 0.0215
+iter  130 | 8,135 steps/s | landed/1k 532.0 | captures/1k 105.77 | empty stops/1k 32.44 | poacher: ent -0.24 kl 0.0301 | patrol: ent -5.99 kl 0.0145
+iter  140 | 8,139 steps/s | landed/1k 511.9 | captures/1k 107.06 | empty stops/1k 35.52 | poacher: ent -0.24 kl 0.0373 | patrol: ent -5.98 kl 0.0176
+iter  150 | 8,131 steps/s | landed/1k 510.7 | captures/1k 110.35 | empty stops/1k 34.52 | poacher: ent -0.23 kl 0.0101 | patrol: ent -5.96 kl 0.0189
+iter  160 | 8,116 steps/s | landed/1k 531.2 | captures/1k 106.45 | empty stops/1k 29.97 | poacher: ent -0.26 kl 0.0107 | patrol: ent -5.97 kl 0.0144
+iter  170 | 8,103 steps/s | landed/1k 531.6 | captures/1k 102.36 | empty stops/1k 30.12 | poacher: ent -0.26 kl 0.0135 | patrol: ent -5.98 kl 0.0154
+iter  180 | 8,102 steps/s | landed/1k 526.0 | captures/1k 105.32 | empty stops/1k 32.07 | poacher: ent -0.27 kl 0.0131 | patrol: ent -5.96 kl 0.0141
+iter  190 | 8,098 steps/s | landed/1k 523.9 | captures/1k 108.89 | empty stops/1k 31.89 | poacher: ent -0.27 kl 0.0110 | patrol: ent -5.95 kl 0.0272
+iter  200 | 8,089 steps/s | landed/1k 525.9 | captures/1k 108.95 | empty stops/1k 30.09 | poacher: ent -0.29 kl 0.0109 | patrol: ent -5.95 kl 0.0232
+iter  210 | 8,077 steps/s | landed/1k 528.3 | captures/1k 108.37 | empty stops/1k 31.52 | poacher: ent -0.30 kl 0.0306 | patrol: ent -5.94 kl 0.0269
+iter  220 | 8,066 steps/s | landed/1k 515.3 | captures/1k 112.61 | empty stops/1k 34.82 | poacher: ent -0.29 kl 0.0175 | patrol: ent -5.93 kl 0.0265
+iter  230 | 8,060 steps/s | landed/1k 526.6 | captures/1k 108.09 | empty stops/1k 36.13 | poacher: ent -0.29 kl 0.0091 | patrol: ent -5.94 kl 0.0145
+iter  240 | 8,058 steps/s | landed/1k 515.5 | captures/1k 107.60 | empty stops/1k 43.06 | poacher: ent -0.29 kl 0.0231 | patrol: ent -5.93 kl 0.0178
+iter  250 | 8,062 steps/s | landed/1k 501.8 | captures/1k 110.81 | empty stops/1k 40.01 | poacher: ent -0.29 kl 0.0162 | patrol: ent -5.96 kl 0.0131
+iter  260 | 8,072 steps/s | landed/1k 506.0 | captures/1k 109.56 | empty stops/1k 38.12 | poacher: ent -0.29 kl 0.0173 | patrol: ent -5.97 kl 0.0172
+iter  270 | 8,076 steps/s | landed/1k 519.0 | captures/1k 113.68 | empty stops/1k 36.22 | poacher: ent -0.30 kl 0.0115 | patrol: ent -5.96 kl 0.0130
+iter  280 | 8,083 steps/s | landed/1k 519.3 | captures/1k 109.47 | empty stops/1k 38.39 | poacher: ent -0.31 kl 0.0118 | patrol: ent -5.98 kl 0.0212
+iter  290 | 8,084 steps/s | landed/1k 522.1 | captures/1k 108.58 | empty stops/1k 35.37 | poacher: ent -0.31 kl 0.0105 | patrol: ent -6.01 kl 0.0143
+iter  300 | 8,087 steps/s | landed/1k 517.7 | captures/1k 111.45 | empty stops/1k 35.52 | poacher: ent -0.30 kl 0.0235 | patrol: ent -6.00 kl 0.0127
+iter  310 | 8,091 steps/s | landed/1k 517.1 | captures/1k 112.98 | empty stops/1k 33.63 | poacher: ent -0.31 kl 0.0107 | patrol: ent -6.02 kl 0.0217
+iter  320 | 8,096 steps/s | landed/1k 514.1 | captures/1k 111.69 | empty stops/1k 33.23 | poacher: ent -0.30 kl 0.0095 | patrol: ent -6.01 kl 0.0213
+iter  330 | 8,093 steps/s | landed/1k 522.6 | captures/1k 115.30 | empty stops/1k 32.04 | poacher: ent -0.32 kl 0.0077 | patrol: ent -6.01 kl 0.0150
+iter  340 | 8,091 steps/s | landed/1k 532.2 | captures/1k 112.61 | empty stops/1k 29.45 | poacher: ent -0.35 kl 0.0190 | patrol: ent -6.00 kl 0.0146
+iter  350 | 8,093 steps/s | landed/1k 534.6 | captures/1k 116.12 | empty stops/1k 27.98 | poacher: ent -0.34 kl 0.0209 | patrol: ent -6.02 kl 0.0153
+iter  360 | 8,079 steps/s | landed/1k 527.2 | captures/1k 115.54 | empty stops/1k 29.75 | poacher: ent -0.35 kl 0.0130 | patrol: ent -6.04 kl 0.0329
+iter  370 | 8,072 steps/s | landed/1k 532.8 | captures/1k 109.47 | empty stops/1k 28.02 | poacher: ent -0.35 kl 0.0306 | patrol: ent -6.05 kl 0.0182
+iter  380 | 8,072 steps/s | landed/1k 542.7 | captures/1k 110.08 | empty stops/1k 28.56 | poacher: ent -0.33 kl 0.0100 | patrol: ent -6.05 kl 0.0180
+iter  390 | 8,071 steps/s | landed/1k 530.7 | captures/1k 113.83 | empty stops/1k 31.56 | poacher: ent -0.33 kl 0.0119 | patrol: ent -6.03 kl 0.0148
+iter  400 | 8,077 steps/s | landed/1k 543.5 | captures/1k 111.05 | empty stops/1k 27.22 | poacher: ent -0.33 kl 0.0253 | patrol: ent -6.02 kl 0.0203
+iter  410 | 8,083 steps/s | landed/1k 540.6 | captures/1k 111.85 | empty stops/1k 32.71 | poacher: ent -0.35 kl 0.0103 | patrol: ent -6.03 kl 0.0137
+iter  420 | 8,089 steps/s | landed/1k 537.4 | captures/1k 111.60 | empty stops/1k 30.61 | poacher: ent -0.36 kl 0.0147 | patrol: ent -6.06 kl 0.0151
+iter  430 | 8,095 steps/s | landed/1k 549.4 | captures/1k 114.11 | empty stops/1k 29.66 | poacher: ent -0.38 kl 0.0118 | patrol: ent -6.06 kl 0.0136
+iter  440 | 8,100 steps/s | landed/1k 535.8 | captures/1k 113.59 | empty stops/1k 34.88 | poacher: ent -0.38 kl 0.0128 | patrol: ent -6.06 kl 0.0303
+iter  450 | 8,105 steps/s | landed/1k 538.0 | captures/1k 107.27 | empty stops/1k 34.55 | poacher: ent -0.37 kl 0.0142 | patrol: ent -6.08 kl 0.0133
+iter  460 | 8,108 steps/s | landed/1k 543.0 | captures/1k 108.98 | empty stops/1k 31.34 | poacher: ent -0.37 kl 0.0116 | patrol: ent -6.10 kl 0.0152
+iter  470 | 8,115 steps/s | landed/1k 538.4 | captures/1k 110.38 | empty stops/1k 33.39 | poacher: ent -0.38 kl 0.0130 | patrol: ent -6.09 kl 0.0171
+iter  480 | 8,121 steps/s | landed/1k 532.9 | captures/1k 113.40 | empty stops/1k 31.89 | poacher: ent -0.37 kl 0.0202 | patrol: ent -6.07 kl 0.0187
+iter  490 | 8,127 steps/s | landed/1k 517.0 | captures/1k 114.50 | empty stops/1k 32.10 | poacher: ent -0.37 kl 0.0246 | patrol: ent -6.08 kl 0.0173
+iter  500 | 8,133 steps/s | landed/1k 532.1 | captures/1k 115.26 | empty stops/1k 32.62 | poacher: ent -0.37 kl 0.0204 | patrol: ent -6.09 kl 0.0130
+iter  510 | 8,138 steps/s | landed/1k 532.8 | captures/1k 112.98 | empty stops/1k 37.87 | poacher: ent -0.37 kl 0.0164 | patrol: ent -6.09 kl 0.0154
+iter  520 | 8,144 steps/s | landed/1k 533.3 | captures/1k 111.54 | empty stops/1k 37.08 | poacher: ent -0.37 kl 0.0111 | patrol: ent -6.07 kl 0.0115
+iter  530 | 8,149 steps/s | landed/1k 530.1 | captures/1k 111.33 | empty stops/1k 37.17 | poacher: ent -0.37 kl 0.0115 | patrol: ent -6.05 kl 0.0150
+iter  540 | 8,153 steps/s | landed/1k 524.8 | captures/1k 110.53 | empty stops/1k 36.96 | poacher: ent -0.38 kl 0.0183 | patrol: ent -6.04 kl 0.0163
+iter  550 | 8,157 steps/s | landed/1k 536.1 | captures/1k 106.81 | empty stops/1k 35.80 | poacher: ent -0.37 kl 0.0116 | patrol: ent -6.06 kl 0.0145
+iter  560 | 8,161 steps/s | landed/1k 516.0 | captures/1k 110.72 | empty stops/1k 41.99 | poacher: ent -0.36 kl 0.0086 | patrol: ent -6.06 kl 0.0138
+iter  570 | 8,158 steps/s | landed/1k 517.7 | captures/1k 109.31 | empty stops/1k 41.41 | poacher: ent -0.36 kl 0.0205 | patrol: ent -6.05 kl 0.0140
+iter  580 | 8,160 steps/s | landed/1k 518.0 | captures/1k 113.10 | empty stops/1k 37.87 | poacher: ent -0.37 kl 0.0141 | patrol: ent -6.06 kl 0.0152
+iter  590 | 8,162 steps/s | landed/1k 543.8 | captures/1k 110.29 | empty stops/1k 33.08 | poacher: ent -0.37 kl 0.0156 | patrol: ent -6.07 kl 0.0154
+iter  600 | 8,162 steps/s | landed/1k 531.7 | captures/1k 107.91 | empty stops/1k 37.63 | poacher: ent -0.38 kl 0.0177 | patrol: ent -6.07 kl 0.0133
+iter  610 | 8,160 steps/s | landed/1k 517.3 | captures/1k 112.24 | empty stops/1k 37.75 | poacher: ent -0.39 kl 0.0300 | patrol: ent -6.07 kl 0.0165
+iter  620 | 8,158 steps/s | landed/1k 530.8 | captures/1k 109.07 | empty stops/1k 34.91 | poacher: ent -0.40 kl 0.0110 | patrol: ent -6.08 kl 0.0141
+iter  630 | 8,156 steps/s | landed/1k 504.7 | captures/1k 113.40 | empty stops/1k 40.77 | poacher: ent -0.41 kl 0.0118 | patrol: ent -6.08 kl 0.0333
+iter  640 | 8,157 steps/s | landed/1k 515.2 | captures/1k 111.45 | empty stops/1k 35.10 | poacher: ent -0.43 kl 0.0199 | patrol: ent -6.08 kl 0.0185
+iter  650 | 8,156 steps/s | landed/1k 525.8 | captures/1k 114.29 | empty stops/1k 35.13 | poacher: ent -0.42 kl 0.0181 | patrol: ent -6.08 kl 0.0164
+iter  660 | 8,152 steps/s | landed/1k 535.7 | captures/1k 112.06 | empty stops/1k 33.08 | poacher: ent -0.44 kl 0.0185 | patrol: ent -6.08 kl 0.0191
+iter  670 | 8,153 steps/s | landed/1k 521.4 | captures/1k 111.66 | empty stops/1k 34.88 | poacher: ent -0.44 kl 0.0099 | patrol: ent -6.06 kl 0.0148
+iter  680 | 8,153 steps/s | landed/1k 535.1 | captures/1k 109.95 | empty stops/1k 33.63 | poacher: ent -0.45 kl 0.0163 | patrol: ent -6.05 kl 0.0235
+iter  690 | 8,155 steps/s | landed/1k 526.6 | captures/1k 113.04 | empty stops/1k 30.88 | poacher: ent -0.46 kl 0.0149 | patrol: ent -6.06 kl 0.0160
+iter  700 | 8,156 steps/s | landed/1k 541.8 | captures/1k 113.34 | empty stops/1k 38.02 | poacher: ent -0.47 kl 0.0104 | patrol: ent -6.07 kl 0.0130
+iter  710 | 8,159 steps/s | landed/1k 534.5 | captures/1k 114.41 | empty stops/1k 36.19 | poacher: ent -0.49 kl 0.0133 | patrol: ent -6.06 kl 0.0223
+iter  720 | 8,160 steps/s | landed/1k 534.3 | captures/1k 114.41 | empty stops/1k 34.15 | poacher: ent -0.52 kl 0.0668 | patrol: ent -6.06 kl 0.0177
+iter  730 | 8,163 steps/s | landed/1k 529.1 | captures/1k 109.59 | empty stops/1k 34.67 | poacher: ent -0.51 kl 0.0210 | patrol: ent -6.07 kl 0.0239
+iter  740 | 8,164 steps/s | landed/1k 512.4 | captures/1k 113.19 | empty stops/1k 35.74 | poacher: ent -0.50 kl 0.0139 | patrol: ent -6.07 kl 0.0391
+iter  750 | 8,165 steps/s | landed/1k 524.9 | captures/1k 113.86 | empty stops/1k 36.96 | poacher: ent -0.50 kl 0.0107 | patrol: ent -6.08 kl 0.0214
+iter  760 | 8,167 steps/s | landed/1k 516.0 | captures/1k 110.47 | empty stops/1k 40.07 | poacher: ent -0.51 kl 0.0141 | patrol: ent -6.08 kl 0.0253
+iter  770 | 8,169 steps/s | landed/1k 534.8 | captures/1k 110.87 | empty stops/1k 37.29 | poacher: ent -0.52 kl 0.0138 | patrol: ent -6.09 kl 0.0175
+iter  780 | 8,172 steps/s | landed/1k 529.2 | captures/1k 111.39 | empty stops/1k 38.06 | poacher: ent -0.54 kl 0.0089 | patrol: ent -6.10 kl 0.0138
+iter  790 | 8,173 steps/s | landed/1k 530.9 | captures/1k 115.26 | empty stops/1k 37.75 | poacher: ent -0.55 kl 0.0112 | patrol: ent -6.12 kl 0.0151
+iter  800 | 8,175 steps/s | landed/1k 514.5 | captures/1k 114.53 | empty stops/1k 41.11 | poacher: ent -0.55 kl 0.0142 | patrol: ent -6.13 kl 0.0338
+iter  810 | 8,177 steps/s | landed/1k 529.4 | captures/1k 114.11 | empty stops/1k 34.67 | poacher: ent -0.55 kl 0.0106 | patrol: ent -6.14 kl 0.0152
+iter  820 | 8,178 steps/s | landed/1k 537.4 | captures/1k 116.82 | empty stops/1k 34.09 | poacher: ent -0.53 kl 0.0197 | patrol: ent -6.16 kl 0.0148
+iter  830 | 8,179 steps/s | landed/1k 522.4 | captures/1k 114.93 | empty stops/1k 34.64 | poacher: ent -0.52 kl 0.0174 | patrol: ent -6.17 kl 0.0200
+iter  840 | 8,180 steps/s | landed/1k 545.2 | captures/1k 116.61 | empty stops/1k 35.68 | poacher: ent -0.52 kl 0.0116 | patrol: ent -6.18 kl 0.0159
+iter  850 | 8,179 steps/s | landed/1k 535.1 | captures/1k 113.28 | empty stops/1k 35.22 | poacher: ent -0.54 kl 0.0104 | patrol: ent -6.18 kl 0.0206
+iter  860 | 8,179 steps/s | landed/1k 528.3 | captures/1k 114.65 | empty stops/1k 37.57 | poacher: ent -0.55 kl 0.0230 | patrol: ent -6.17 kl 0.0153
+iter  870 | 8,177 steps/s | landed/1k 530.5 | captures/1k 117.40 | empty stops/1k 35.43 | poacher: ent -0.55 kl 0.0461 | patrol: ent -6.20 kl 0.0207
+iter  880 | 8,176 steps/s | landed/1k 537.0 | captures/1k 115.88 | empty stops/1k 35.61 | poacher: ent -0.54 kl 0.0157 | patrol: ent -6.18 kl 0.0150
+iter  890 | 8,174 steps/s | landed/1k 538.2 | captures/1k 114.35 | empty stops/1k 34.12 | poacher: ent -0.55 kl 0.0248 | patrol: ent -6.18 kl 0.0179
+iter  900 | 8,174 steps/s | landed/1k 524.3 | captures/1k 113.86 | empty stops/1k 34.97 | poacher: ent -0.56 kl 0.0147 | patrol: ent -6.16 kl 0.0147
+iter  910 | 8,176 steps/s | landed/1k 534.8 | captures/1k 115.81 | empty stops/1k 36.19 | poacher: ent -0.57 kl 0.0108 | patrol: ent -6.16 kl 0.0134
+iter  920 | 8,173 steps/s | landed/1k 529.7 | captures/1k 113.74 | empty stops/1k 37.99 | poacher: ent -0.57 kl 0.0120 | patrol: ent -6.14 kl 0.0381
+iter  930 | 8,170 steps/s | landed/1k 530.7 | captures/1k 111.39 | empty stops/1k 34.61 | poacher: ent -0.58 kl 0.0094 | patrol: ent -6.13 kl 0.0258
+iter  940 | 8,166 steps/s | landed/1k 532.7 | captures/1k 111.57 | empty stops/1k 38.88 | poacher: ent -0.59 kl 0.0159 | patrol: ent -6.13 kl 0.0171
+iter  950 | 8,161 steps/s | landed/1k 532.7 | captures/1k 109.89 | empty stops/1k 42.66 | poacher: ent -0.59 kl 0.0117 | patrol: ent -6.13 kl 0.0165
+iter  960 | 8,158 steps/s | landed/1k 539.2 | captures/1k 109.31 | empty stops/1k 41.20 | poacher: ent -0.59 kl 0.0315 | patrol: ent -6.13 kl 0.0161
+iter  970 | 8,156 steps/s | landed/1k 518.6 | captures/1k 113.40 | empty stops/1k 40.34 | poacher: ent -0.59 kl 0.0109 | patrol: ent -6.12 kl 0.0170
+iter  980 | 8,154 steps/s | landed/1k 531.4 | captures/1k 111.76 | empty stops/1k 40.77 | poacher: ent -0.59 kl 0.0131 | patrol: ent -6.14 kl 0.0208
+iter  990 | 8,150 steps/s | landed/1k 516.3 | captures/1k 108.06 | empty stops/1k 45.44 | poacher: ent -0.59 kl 0.0204 | patrol: ent -6.14 kl 0.0177
+iter 1000 | 8,144 steps/s | landed/1k 528.7 | captures/1k 108.64 | empty stops/1k 43.82 | poacher: ent -0.61 kl 0.0217 | patrol: ent -6.14 kl 0.0120
+Training log: checkpoints\maximum_fish\f6_p3_C0_R0_cap10_S2_L1_s0\log.csv
+
+$ d:\GithubProjects\Multi-Agent-Fishing\.venv\Scripts\python.exe tools/evaluate.py --poacher checkpoints\maximum_fish\f6_p3_C0_R0_cap10_S2_L1_s0\iter_1000.pkl --patrol checkpoints\maximum_fish\f6_p3_C0_R0_cap10_S2_L1_s0\iter_1000.pkl --games 32 --num-poachers 6 --num-patrols 3 --catch-penalty 0 --risk 0 --capture-reward 10 --empty-stop-penalty 2 --landing-penalty 1 --csv sweeps\maximum_fish\parts\f6_p3_C0_R0_cap10_S2_L1.csv --label f6_p3_C0_R0_cap10_S2_L1 | learned vs learned | seed 0
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.14)
+Loading map...
+
+Fishing boats: checkpoints\maximum_fish\f6_p3_C0_R0_cap10_S2_L1_s0\iter_1000.pkl   (6 boats)
+Patrols:       checkpoints\maximum_fish\f6_p3_C0_R0_cap10_S2_L1_s0\iter_1000.pkl   (3 boats)
+32 games x 1000 steps
+
+  fish landed         524.6  +/-    31.1   per game
+  fish caught         596.8  +/-    32.3   per game
+  captures            112.9  +/-     9.3   per game
+  empty stops          41.2  +/-    11.3   per game
+  fish seized          62.6  +/-    14.9   per game
+  landings            188.3  +/-    13.6   per game
+  fisher reward       524.6  +/-    31.1   per game
+  patrol reward       521.7  +/-   108.4   per game
+
+Appended to sweeps\maximum_fish\parts\f6_p3_C0_R0_cap10_S2_L1.csv
