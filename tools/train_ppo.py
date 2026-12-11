@@ -68,6 +68,8 @@ def parse_args():
     a.add_argument("--homing", type=float, default=0.5,
                    help="training aid: potential-based shaping that values fish on board more the closer the boat "
                         "is to its home port (does not change which strategy is best; 0 turns it off)")
+    a.add_argument("--homing-taper", type=int, default=150,
+                help="iteration at which homing reaches 0 and stays off; 0 = constant (default 150)")
     a.add_argument("--shaping", type=float, default=0.0,
                    help="training aid: extra reward per fish caught at sea, faded to 0 (not part of the game rules)")
     a.add_argument("--shaping-fade", type=float, default=0.6,
@@ -130,6 +132,22 @@ def main():
     fixed_note = f" | fixed: {args.fixed} ({args.opponent})" if args.fixed else ""
     print(f"Learning teams: {learning} | communication: {obs_cfg.communication}{fixed_note}")
 
+    # ------------------------------------------------------------ homing schedule
+    def homing_at(it):
+        if args.resume:
+            return 0.0                                   # resumed runs never get homing
+        if args.homing_taper > 0:
+            return args.homing * max(0.0, 1.0 - it / args.homing_taper)
+        return args.homing
+
+    if args.resume:
+        print("Homing shaping: off (resumed from checkpoint)")
+    elif args.homing > 0:
+        taper = f"tapers to 0 at iteration {args.homing_taper}" if args.homing_taper > 0 else "constant"
+        print(f"Homing shaping: {args.homing} at start, {taper}")
+    else:
+        print("Homing shaping: off (--homing 0)")
+
     reset, rollout = make_training_rollout_fn(env, nets, args.num_envs, args.horizon)
     key, k, k_t = jax.random.split(key, 3)
     states = reset(k)
@@ -156,10 +174,13 @@ def main():
         fade_iters = max(1, int(args.shaping_fade * args.iterations))
         shaping = args.shaping * max(0.0, 1.0 - (it - 1) / fade_iters)
         row["shaping"] = shaping
+
+        homing = homing_at(it)
+        row["homing"] = homing
         train_traj = traj
-        if POACHER in learning and (shaping > 0 or args.homing > 0):
+        if POACHER in learning and (shaping > 0 or homing > 0):
             extra = shaping * traj["info"]["harvested"]
-            if args.homing > 0:
+            if homing > 0:
                 # Potential-based shaping: phi = homing * F * cargo * (1 - distance home / map size).
                 # The boat gets gamma*phi(next) - phi(now): credit for fishing and for every km
                 # sailed home with fish on board, paid back when the fish are landed or seized.
@@ -167,7 +188,7 @@ def main():
                     pp = st.poachers
                     d = jax.vmap(lambda port, x, y: jax_nav_to_specific_port(env.map_data, port, x, y)[..., 0])(
                         pp.home_port, pp.x, pp.y) / env.scale       # water distance home
-                    return args.homing * env.cfg.reward_cargo * pp.cargo * jnp.clip(1.0 - d, 0.0, 1.0)
+                    return homing * env.cfg.reward_cargo * pp.cargo * jnp.clip(1.0 - d, 0.0, 1.0)
                 not_done = 1.0 - traj["done"].astype(jnp.float32)[..., None]
                 extra = extra + ppo_cfg.gamma * phi(traj["next_state"]) * not_done - phi(traj["state"])
             train_traj = dict(traj)

@@ -11,10 +11,17 @@ Run from the repo root:
     uv run tools/sweep.py --name boats --jobs 4
 
     # risk tolerance: fishing boats (R) x patrols (empty-stop penalty S against capture reward C)
-    uv run tools/sweep.py --name risk --jobs 4 --catch-penalty 0 --risk 0.5 1 2 --empty-stop-penalty 0 2 5 10
+    uv run tools/sweep.py ... --catch-penalty 0 --risk 0.5 1 2 --empty-stop-penalty 0 2 5 10
 
     uv run tools/sweep.py ... --dry-run      # list the runs and stop
     uv run tools/sweep.py ... --seeds 0 1 2  # repeat every combination with several seeds
+    uv run tools/sweep.py ... --homing 0     # turn the homing shaping off for every run
+
+Homing shaping (potential-based reward for fishing boats sailing home with fish):
+  on by default at --homing 0.5, tapering linearly to 0 at --homing-taper 150
+  iterations and staying off after that. Training runs never load a checkpoint,
+  so it is always on at the start of every run. train_ppo.py turns it off for any
+  run that resumes from a checkpoint.
 
 For each combination the sweep:
   1. trains both teams together (tools/train_ppo.py) into checkpoints/<name>/<run>/;
@@ -29,7 +36,7 @@ Files written:
   sweeps/<name>/parts/<combination>.csv   results for one combination (written while running)
   sweeps/<name>/logs/<combination>.log    output for one combination
   sweeps/<name>/results.csv               all combinations, merged at the end
-  sweeps/<name>/sweep.log                 sweep-level messages
+  sweeps/<name>/sweep.log                 sweep-level messages and settings
 
 A sweep can be stopped and started again with the same command: combinations that
 already have a checkpoint are not retrained, and pairings already in their results
@@ -64,6 +71,9 @@ SETTINGS = {
 SHORT = {"num_poachers": "f", "num_patrols": "p", "catch_penalty": "C", "risk": "R",
          "capture_reward": "cap", "empty_stop_penalty": "S", "landing_penalty": "L"}
 
+HOMING_DEFAULT = 0.5
+HOMING_TAPER_DEFAULT = 150
+
 
 def fmt(v):
     return f"{v:g}" if isinstance(v, float) else str(v)
@@ -86,6 +96,11 @@ def parse_args():
                    help="S: patrol penalty for stopping an empty boat")
     a.add_argument("--landing-penalty", type=float, nargs="+", default=SETTINGS["landing_penalty"][1],
                    help="patrols pay this x fish landed")
+    a.add_argument("--homing", type=float, default=HOMING_DEFAULT,
+                   help="strength of homing shaping for fishing boats; 0 turns it off (default: 0.5)")
+    a.add_argument("--homing-taper", type=int, default=HOMING_TAPER_DEFAULT,
+                   help="iteration at which homing shaping reaches 0 and stays off; "
+                        "0 keeps it at full strength (default: 150)")
     a.add_argument("--seeds", type=int, nargs="+", default=[0])
     a.add_argument("--jobs", type=int, default=2,
                    help="combinations to run at the same time (each gets an equal share of CPU threads)")
@@ -96,6 +111,28 @@ def parse_args():
     a.add_argument("--retrain", action="store_true", help="train again even if a checkpoint exists")
     a.add_argument("--dry-run", action="store_true", help="list the runs and stop")
     return a.parse_args()
+
+
+def say(msg, log_file=None):
+    """Print a sweep-level message, and append it to sweep.log if a path is given."""
+    print(msg, flush=True)
+    if log_file is not None:
+        with open(log_file, "a") as f:
+            f.write(msg + "\n")
+
+
+def homing_lines(args):
+    if args.homing <= 0:
+        return ["Homing shaping: off (--homing 0)"]
+    if args.homing_taper > 0:
+        mode = f"tapers linearly to 0 at iteration {args.homing_taper}, off after that"
+    else:
+        mode = "constant for the whole run (--homing-taper 0)"
+    return [
+        f"Homing shaping: on, strength {fmt(args.homing)}, {mode}",
+        "Resume: none in this sweep, so homing is on from iteration 1 of every run. "
+        "train_ppo.py turns homing off for any run that loads a checkpoint.",
+    ]
 
 
 def run(cmd, log, env=None):
@@ -118,6 +155,8 @@ def run_combo(c, names, varied, args, out, py, threads):
     flags = []
     for n in names:
         flags += [SETTINGS[n][0], fmt(c[n])]
+    # Homing goes to train_ppo.py only; evaluate.py doesn't take these flags.
+    train_flags = flags + ["--homing", fmt(args.homing), "--homing-taper", str(args.homing_taper)]
     tag = "_".join(f"{SHORT[n]}{fmt(c[n])}" for n in names if n in varied) or "default"
 
     part = out / "parts" / f"{tag}.csv"
@@ -142,7 +181,7 @@ def run_combo(c, names, varied, args, out, py, threads):
         ck = Path("checkpoints") / run_name / f"iter_{args.iterations:04d}.pkl"
 
         if args.retrain or not ck.exists():
-            code = run([py, "tools/train_ppo.py", "--run-name", run_name, *flags,
+            code = run([py, "tools/train_ppo.py", "--run-name", run_name, *train_flags,
                         "--seed", str(seed), "--iterations", str(args.iterations),
                         "--num-envs", str(args.num_envs), "--horizon", str(args.horizon),
                         "--save-every", str(args.iterations), "--no-record"], log, env)
@@ -192,18 +231,26 @@ def main():
     combos = [dict(zip(names, c)) for c in itertools.product(*grid)]
 
     out = Path("sweeps") / args.name
-    print(f"Sweep '{args.name}': {len(combos)} combinations x {len(args.seeds)} seed(s) "
-          f"= {len(combos) * len(args.seeds)} training runs, varying {', '.join(varied) or 'nothing'}")
-    print(f"Running {args.jobs} at a time")
-    for c in combos:
-        print("  " + ", ".join(f"{n}={fmt(c[n])}" for n in names))
+    sweep_log = out / "sweep.log"
+
+    header = [f"Sweep '{args.name}': {len(combos)} combinations x {len(args.seeds)} seed(s) "
+              f"= {len(combos) * len(args.seeds)} training runs, varying {', '.join(varied) or 'nothing'}",
+              f"Running {args.jobs} at a time",
+              *homing_lines(args)]
+    header += ["  " + ", ".join(f"{n}={fmt(c[n])}" for n in names) for c in combos]
+
     if args.dry_run:
+        for line in header:
+            say(line)
         return
+
     out.mkdir(parents=True, exist_ok=True)
+    for line in header:
+        say(line, sweep_log)
 
     py = sys.executable
     threads = max(1, (os.cpu_count() or 1) // args.jobs)
-    print(f"CPU threads per job: {threads}")
+    say(f"CPU threads per job: {threads}", sweep_log)
     t_start = time.time()
     all_failures = []
 
@@ -217,13 +264,13 @@ def main():
             except Exception as e:
                 tag, failures = str(futures[fut]), [f"exception: {e}"]
             elapsed = (time.time() - t_start) / 60
-            print(f"[{done}/{len(combos)}] finished {tag} ({elapsed:.0f} min elapsed)", flush=True)
+            say(f"[{done}/{len(combos)}] finished {tag} ({elapsed:.0f} min elapsed)", sweep_log)
             all_failures += failures
 
     results = merge(out)
-    print(f"\nDone in {(time.time() - t_start) / 60:.0f} min. Results: {results}")
+    say(f"\nDone in {(time.time() - t_start) / 60:.0f} min. Results: {results}", sweep_log)
     if all_failures:
-        print("Failed (see sweeps/%s/logs/): " % args.name + "; ".join(all_failures))
+        say("Failed (see sweeps/%s/logs/): " % args.name + "; ".join(all_failures), sweep_log)
     summarise(results, varied)
 
 
