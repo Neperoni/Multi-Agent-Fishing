@@ -15,6 +15,7 @@ dependencies = [
     "numpy>=2.4.6",
     "opensimplex>=0.4.5.1",
     "optax>=0.2.9",
+    "pillow>=12.3.0",
     "pygame-ce>=2.5.8",
     "scikit-fmm>=2025.6.23",
     "scikit-image>=0.26.0",

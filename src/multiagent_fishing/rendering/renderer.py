@@ -90,6 +90,7 @@ class MapViewerRenderer:
         
         self.port_labels = LabelCache(self.label_font, 90)
         self.boat_labels = LabelCache(self.label_font, 130)
+        self.cargo_labels = LabelCache(pygame.font.SysFont(mono, 9, bold=True), 130)
         
         # Deferred initialization for the legend views (setup when drawing context is ready)
         self._legend_initialized = False
@@ -103,8 +104,12 @@ class MapViewerRenderer:
         self.legend_fish = boat_view_cls(f_vessel, self.fishing_color, boat_size_px=12.0)
         self.legend_patrol = boat_view_cls(p_vessel, self.patrol_color, boat_size_px=12.0)
         self._legend_initialized = True
-
-    def render(self, screen, map_view, boat_views, sim_time_hours, ui_messages, show_labels, is_paused, measuring, measure_start_screen):
+        
+    def render(self, screen, map_view, boat_views, sim_time_hours, ui_messages,
+               show_labels, is_paused, measuring, measure_start_screen,
+               show_dashboard=True,
+               show_port_labels=True):
+        
         W, H = screen.get_size()
         view_width_km = W / self.cam.scale
         
@@ -114,7 +119,7 @@ class MapViewerRenderer:
             self._init_legend_views(boat_view_cls)
 
         # 2. Level of Detail Threshold Visibility Triggers
-        ports_text_on = show_labels and (view_width_km <= PORT_LABEL_THRESHOLD_KM)
+        ports_text_on = show_labels and show_port_labels and (view_width_km <= PORT_LABEL_THRESHOLD_KM)
         ships_text_on = show_labels and (view_width_km <= SHIP_LABEL_THRESHOLD_KM)
         cargo_text_on = show_labels and (view_width_km <= CARGO_LABEL_THRESHOLD_KM)
         velocity_text_on = show_labels and (view_width_km <= VELOCITY_LABEL_THRESHOLD_KM)
@@ -126,7 +131,8 @@ class MapViewerRenderer:
                 
         # 4. Simulation Entities Pass
         for view in boat_views:
-            view.draw(screen, self.cam, ships_text_on, cargo_text_on, velocity_text_on, self.boat_labels)
+            view.draw(screen, self.cam, ships_text_on, cargo_text_on, velocity_text_on,
+                      self.boat_labels, self.cargo_labels)
 
         # 5. UI Panels, Overlays & HUD Elements
         if self._legend_initialized:
@@ -138,8 +144,9 @@ class MapViewerRenderer:
             self._draw_measurement_ruler(screen, measure_start_screen)
             
         self._draw_ui_logs(screen, ui_messages)
-        self._draw_bottom_dashboard(screen=screen, sim_time_hours=sim_time_hours, map_view=map_view, is_paused=is_paused)
-
+        if show_dashboard:              # new
+            self._draw_bottom_dashboard(screen=screen, sim_time_hours=sim_time_hours,
+                                        map_view=map_view, is_paused=is_paused)
     def _draw_scale_bar(self, screen):
         km = 140 / self.cam.scale
         mag = 10 ** math.floor(math.log10(km))

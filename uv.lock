@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
@@ -1884,6 +1884,7 @@ dependencies = [
     { name = "numpy", version = "2.5.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "opensimplex" },
     { name = "optax" },
+    { name = "pillow" },
     { name = "pygame-ce" },
     { name = "scikit-fmm" },
     { name = "scikit-image" },
@@ -1902,6 +1903,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.4.6" },
     { name = "opensimplex", specifier = ">=0.4.5.1" },
     { name = "optax", specifier = ">=0.2.9" },
+    { name = "pillow", specifier = ">=12.3.0" },
     { name = "pygame-ce", specifier = ">=2.5.8" },
     { name = "scikit-fmm", specifier = ">=2025.6.23" },
     { name = "scikit-image", specifier = ">=0.26.0" },

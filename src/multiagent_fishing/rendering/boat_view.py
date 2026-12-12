@@ -12,12 +12,13 @@ class BoatView:
     HULL_SQUARE = [(-0.3, 0.2), (0.3, 0.2), (0.3, -0.5), (-0.3, -0.5)]
     BOW_TRIANGLE = [(-0.3, 0.2), (0.3, 0.2), (0.0, 0.6)]
 
-    def __init__(self, vessel, color, boat_size_px=14.0):
+    def __init__(self, vessel, color, boat_size_px=14.0, compact_cargo=False):
         self.vessel = vessel
         self.color = color
         self.size = boat_size_px
-
-    def draw(self, surf, cam, labels_on, cargo_on, velocity_on, label_cache):
+        self.compact_cargo = compact_cargo  # True: number only, drawn with the small cargo font
+        
+    def draw(self, surf, cam, labels_on, cargo_on, velocity_on, label_cache, cargo_cache=None):
         """Renders the vessel and its conditional telemetry labels if within view thresholds."""
         if not self.vessel.is_active:
             return  # Don't render sunken or caught ships
@@ -54,10 +55,14 @@ class BoatView:
             surf.blit(lbl_name, (label_x, current_y))
             current_y += lbl_name.get_height() + 2  # Step down for any stacked telemetry
 
-            # 2. Cargo Telemetry Label (Only shown if enabled and property exists on the subclass)
+            # 2. Cargo Telemetry Label
             if cargo_on and hasattr(self.vessel, 'cargo'):
-                cargo_str = f"Cargo: {self.vessel.cargo:.1f}/{self.vessel.max_cargo:.0f} t"
-                lbl_cargo = label_cache.get(cargo_str, (200, 200, 255))  # Slight light-blue tint for telemetry data
+                if self.compact_cargo:
+                    cache = cargo_cache or label_cache
+                    lbl_cargo = cache.get(f"{self.vessel.cargo:.0f}/{self.vessel.max_cargo:.0f} t", (200, 200, 255))
+                else:
+                    cargo_str = f"Cargo: {self.vessel.cargo:.1f}/{self.vessel.max_cargo:.0f} t"
+                    lbl_cargo = label_cache.get(cargo_str, (200, 200, 255))
                 surf.blit(lbl_cargo, (label_x, current_y))
                 current_y += lbl_cargo.get_height() + 2
 
