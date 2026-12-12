@@ -61,8 +61,11 @@ def parse_args():
     a.add_argument("--landing-penalty", type=float, default=1.0)
     a.add_argument("--harvest-reward", type=float, default=0.0)
     a.add_argument("--homing", type=float, default=0.5)
+    a.add_argument("--homing-fade", type=float, default=None,
+                   help="fraction of iterations over which homing fades to zero (default: same as --shaping-fade)")
     a.add_argument("--shaping", type=float, default=0.0)
-    a.add_argument("--shaping-fade", type=float, default=0.6)
+    a.add_argument("--shaping-fade", type=float, default=0.6,
+                   help="fraction of iterations over which shaping and homing fade to zero")
     # Communication and TarMAC
     a.add_argument("--no-communication", action="store_true", help="rule-based sharing off")
     a.add_argument("--key-dim", type=int, default=8, help="TarMAC attention key size")
@@ -156,17 +159,23 @@ def main():
         row = {"iter": it, "env_steps": it * steps_per_iter}
 
         fade_iters = max(1, int(args.shaping_fade * args.iterations))
-        shaping = args.shaping * max(0.0, 1.0 - (it - 1) / fade_iters)
+        shaping_fade = max(0.0, 1.0 - (it - 1) / fade_iters)
+        homing_fade_frac = args.homing_fade if args.homing_fade is not None else args.shaping_fade
+        homing_fade_iters = max(1, int(homing_fade_frac * args.iterations))
+        homing_fade = max(0.0, 1.0 - (it - 1) / homing_fade_iters)
+        shaping = args.shaping * shaping_fade
+        homing_w = args.homing * homing_fade
         row["shaping"] = shaping
+        row["homing"] = homing_w
         train_traj = traj
-        if POACHER in learning and (shaping > 0 or args.homing > 0):
+        if POACHER in learning and (shaping > 0 or homing_w > 0):
             extra = shaping * traj["info"]["harvested"]
-            if args.homing > 0:
+            if homing_w > 0:
                 def phi(st):
                     pp = st.poachers
                     d = jax.vmap(lambda port, x, y: jax_nav_to_specific_port(env.map_data, port, x, y)[..., 0])(
                         pp.home_port, pp.x, pp.y) / env.scale
-                    return args.homing * env.cfg.reward_cargo * pp.cargo * jnp.clip(1.0 - d, 0.0, 1.0)
+                    return homing_w * env.cfg.reward_cargo * pp.cargo * jnp.clip(1.0 - d, 0.0, 1.0)
                 not_done = 1.0 - traj["done"].astype(jnp.float32)[..., None]
                 extra = extra + ppo_cfg.gamma * phi(traj["next_state"]) * not_done - phi(traj["state"])
             train_traj = dict(traj)
