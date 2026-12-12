@@ -78,7 +78,7 @@ def parse_args():
     a.add_argument("--lr", type=float, default=3e-4)
     a.add_argument("--ent-coef", type=float, default=0.003)
     a.add_argument("--team-reward", action="store_true")
-    a.add_argument("--save-every", type=int, default=50)
+    a.add_argument("--save-every", type=int, default=100)
     a.add_argument("--no-record", action="store_true")
     a.add_argument("--resume", default=None, help="tarmac checkpoint .pkl to continue from")
     a.add_argument("--seed", type=int, default=0)
