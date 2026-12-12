@@ -2,16 +2,20 @@
 
 Each team (poachers, patrols) gets its own PPOBrain with its own networks:
 
-* an **actor**, which turns what one boat can see into a random action, and
+* an **actor**, which turns what one boat has seen recently into a random action, and
 * a **critic**, which looks at the full game state (both teams) and estimates
   how much reward each boat can still expect. The critic is only used during
   training ("centralized critic"); boats act on their own observations only.
 
+The actor sees a stack of the last `k_frames` observations for each boat
+(oldest first). With k_frames=1 this is just the current observation.
+
 All boats on a team share the same actor weights. Each boat still behaves
 differently because it sees different things.
 
-The brain plugs into the existing rollout exactly like the dummy brains:
-``get_action_jax(params, state, cfg, rng) -> BrainOutput``.
+The brain plugs into the rollout through
+``get_action_jax(params, hist, cfg, rng) -> BrainOutput``, where ``hist`` is
+the boat history of shape (k, A, d).
 """
 from typing import Any, NamedTuple, Tuple
 
@@ -118,19 +122,30 @@ class PPOBrain(AbstractBrain):
     They are converted to the simulator's [heading, speed 0-1, fishing 0/1].
     A direction vector is used instead of an angle, because an angle jumps
     from 2*pi back to 0, which is hard for a network to learn.
+
+    The actor's input is the last k_frames observations of each boat,
+    flattened per boat. The critic uses the full game state and no history.
     """
 
-    def __init__(self, env: FishingEnv, team: str, obs_cfg: ObsConfig = ObsConfig(), hidden: int = 128):
+    uses_history = True   # the rollout passes history, not raw state, to get_action_jax
+
+    def __init__(self, env: FishingEnv, team: str, obs_cfg: ObsConfig = ObsConfig(),
+                 hidden: int = 128, k_frames: int = 1):
         assert team in (POACHER, PATROL)
+        assert k_frames >= 1
         self.env = env
         self.team = team
         self.obs_cfg = obs_cfg
         self.has_fish = team == POACHER
         self.n_cont = 3
         self.raw_dim = self.n_cont + (1 if self.has_fish else 0)
-        self.actor = MLP(self.raw_dim, hidden, out_scale=0.01)
+        self.k_frames = k_frames
+        # Per-boat observation width, measured once from a real state.
+        example = env.reset(jax.random.PRNGKey(0))
+        self.obs_dim = self.observe(example).shape[-1]
+        self.actor = MLP(self.raw_dim, hidden, out_scale=0.01)   # input width comes from init
         n = env.cfg.num_poachers if team == POACHER else env.cfg.num_patrols
-        self.critic = MLP(n, hidden, out_scale=1.0)       # one value per boat, from the full game state
+        self.critic = MLP(n, hidden, out_scale=1.0)              # one value per boat, from the full game state
 
     # ------------------------------------------------------------ sizes
     @property
@@ -204,20 +219,46 @@ class PPOBrain(AbstractBrain):
             return state.poachers.active & (state.poachers.detained == 0)
         return state.patrols.active
 
+    # ------------------------------------------------------------ history
+    def new_history(self, state: EnvState) -> jax.Array:
+        """Start a window by filling every slot with the current observation. Shape (k, A, d)."""
+        obs = self.observe(state)
+        return jnp.broadcast_to(obs[None], (self.k_frames,) + obs.shape)
+
+    def push_history(self, hist: jax.Array, next_state: EnvState, done) -> jax.Array:
+        """Slide the window forward by one frame.
+
+        next_state must already be post-reset, so when `done` is True the
+        observation comes from the new episode and the window is refilled with
+        it, instead of mixing frames across episodes. `done` is a scalar bool
+        for one game (this runs under vmap).
+        """
+        obs = self.observe(next_state)
+        pushed = jnp.concatenate([hist[1:], obs[None]], axis=0)
+        fresh = jnp.broadcast_to(obs[None], hist.shape)
+        return jnp.where(done, fresh, pushed)
+
+    @staticmethod
+    def _flatten_history(hist: jax.Array) -> jax.Array:
+        """(k, A, d) -> (A, k*d). Each boat gets its own window of the last k frames."""
+        return jnp.transpose(hist, (1, 0, 2)).reshape(hist.shape[1], -1)
+
     # ------------------------------------------------------------ parameters
     def init(self, key: jax.Array) -> dict:
         """Fresh random weights. The params dict is what the rollout passes back in as `params`."""
         example = self.env.reset(jax.random.PRNGKey(0))       # only used to get input sizes
         ka, kc = jax.random.split(key)
+        x = self._flatten_history(self.new_history(example))
         return {
-            "actor": self.actor.init(ka, self.observe(example)),
+            "actor": self.actor.init(ka, x),
             "critic": self.critic.init(kc, self.global_obs(example)[None, :]),
             "log_std": jnp.full((self.n_cont,), -0.5),   # starting exploration noise, std ~ 0.6
         }
 
     # ------------------------------------------------------------ policy
-    def _policy(self, params, state):
-        out = self.actor.apply(params["actor"], self.observe(state))
+    def _policy(self, params, hist):
+        """hist: (k, A, d) observation history for one game."""
+        out = self.actor.apply(params["actor"], self._flatten_history(hist))
         mean = out[:, :self.n_cont]
         fish_logit = out[:, self.n_cont] if self.has_fish else None
         std = jnp.exp(params["log_std"])
@@ -229,9 +270,9 @@ class PPOBrain(AbstractBrain):
         cols = [heading, speed] + ([raw[:, 3]] if self.has_fish else [])
         return jnp.stack(cols, axis=-1)
 
-    def get_action_jax(self, params: Any, state: EnvState, cfg: EnvConfig, rng: jax.Array) -> BrainOutput:
-        """Sample one action per boat. Called inside the rollout for every game in parallel."""
-        mean, std, fish_logit = self._policy(params, state)
+    def get_action_jax(self, params: Any, hist: jax.Array, cfg: EnvConfig, rng: jax.Array) -> BrainOutput:
+        """Sample one action per boat from this game's history. Called inside the rollout for every game in parallel."""
+        mean, std, fish_logit = self._policy(params, hist)
         k_cont, k_fish = jax.random.split(rng)
         cont = mean + std * jax.random.normal(k_cont, mean.shape)
         log_prob = gaussian_logp(cont, mean, std)
@@ -242,19 +283,20 @@ class PPOBrain(AbstractBrain):
             raw = jnp.concatenate([cont, fish[:, None]], axis=-1)
         return BrainOutput(action=self._to_sim_action(raw), log_prob=log_prob, raw_action=raw)
 
-    def get_action_greedy(self, params: Any, state: EnvState, cfg: EnvConfig, rng: jax.Array) -> BrainOutput:
+    def get_action_greedy(self, params: Any, hist: jax.Array, cfg: EnvConfig, rng: jax.Array) -> BrainOutput:
         """Most likely action, no randomness. Useful for evaluation and demos."""
-        mean, std, fish_logit = self._policy(params, state)
+        mean, std, fish_logit = self._policy(params, hist)
         raw = mean
         if self.has_fish:
             raw = jnp.concatenate([mean, (fish_logit > 0).astype(jnp.float32)[:, None]], axis=-1)
         zeros = jnp.zeros(mean.shape[0])
         return BrainOutput(action=self._to_sim_action(raw), log_prob=zeros, raw_action=raw)
 
-    def evaluate(self, params, state: EnvState, raw: jax.Array) -> Tuple[jax.Array, jax.Array]:
+    def evaluate(self, params, hist: jax.Array, raw: jax.Array) -> Tuple[jax.Array, jax.Array]:
         """Re-score stored raw actions under (possibly updated) weights.
-        Returns per-boat log-probabilities and entropies, each shape (num_agents,)."""
-        mean, std, fish_logit = self._policy(params, state)
+        hist: (k, A, d) history the actor saw. Returns per-boat log-probabilities
+        and entropies, each shape (num_agents,)."""
+        mean, std, fish_logit = self._policy(params, hist)
         cont = raw[:, :self.n_cont]
         log_prob = gaussian_logp(cont, mean, std)
         entropy = jnp.broadcast_to(gaussian_entropy(std), log_prob.shape)

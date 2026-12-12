@@ -1,10 +1,11 @@
+#training/ppo.py
 """PPO update for one team.
 
 Overview of one training iteration (see tools/train_ppo.py):
 
 1. Rollout: both teams play `horizon` steps in `num_envs` games at once,
-   using their current weights. We store states, raw actions, log-probs,
-   rewards and done flags.
+   using their current weights. We store states, observation histories, raw
+   actions, log-probs, rewards and done flags.
 2. For each learning team, separately:
    a. The critic estimates a value for every stored state.
    b. Generalized advantage estimation (GAE) works out, for each step, how
@@ -21,6 +22,9 @@ Each boat gets its own advantage from its own reward (the patrols' landing
 penalty is already shared equally by all patrols in the environment). With
 team_reward=True, rewards are summed over the team instead and every boat on
 the team gets the same advantage.
+
+The actor sees a stack of the last k observations (the history). The critic
+sees the full game state, so it doesn't need history.
 """
 from typing import NamedTuple, Dict, Any
 import pickle
@@ -80,7 +84,7 @@ def make_update_fn(brain: PPOBrain, cfg: PPOConfig):
     active_batch = jax.vmap(brain.active_mask)                                 # (B, A)
 
     def loss_fn(params, mb):
-        log_prob, entropy = eval_batch(params, mb["state"], mb["raw"])
+        log_prob, entropy = eval_batch(params, mb["hist"], mb["raw"])
         active = active_batch(mb["state"]).astype(jnp.float32)
         denom = jnp.maximum(active.sum(), 1.0)
 
@@ -124,6 +128,7 @@ def make_update_fn(brain: PPOBrain, cfg: PPOConfig):
         flat = lambda x: x.reshape((H * E,) + x.shape[2:])
         batch = {
             "state": jax.tree_util.tree_map(flat, states),
+            "hist": flat(traj["hist"][team]),                  # actor input, (H*E, k, A, d)
             "raw": flat(traj["raw_actions"][team]),
             "old_log_prob": flat(traj["log_probs"][team]),
             "adv": flat(advantages),

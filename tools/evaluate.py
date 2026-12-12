@@ -2,13 +2,15 @@
 Play full games between any two brains and report the results per game.
 
 Each team can be:
-    basic                      the hand-coded brain
-    dummy                      the straight-line dummy brain
-    checkpoints/<run>/iter_XXXX.pkl   a team trained with tools/train_ppo.py
+    basic                              the hand-coded brain
+    dummy                              the straight-line dummy brain
+    checkpoints/<run>/<name>.pkl       a team trained with tools/train_ppo.py
+                                       or tools/train_tarmac.py (detected from the checkpoint)
 
 Run from the repo root:
     uv run tools/evaluate.py --poacher basic --patrol basic
     uv run tools/evaluate.py --poacher checkpoints/ppo/iter_0500.pkl --patrol basic
+    uv run tools/evaluate.py --poacher checkpoints/tarmac/history_test/tarmac_iter_0500.pkl --patrol basic
     uv run tools/evaluate.py --poacher checkpoints/ppo/iter_0500.pkl --patrol checkpoints/ppo/iter_0500.pkl --save
     uv run tools/evaluate.py ... --csv results.csv --label "6v3 default"     # append one row for a results table
 
@@ -38,6 +40,7 @@ from multiagent_fishing.brains.abstract_brain import BrainOutput
 from multiagent_fishing.brains.dummy_brain import DummyPoacherBrain, DummyPatrolBrain
 from multiagent_fishing.brains.basic_brain import BasicPoacherBrain, BasicPatrolBrain
 from multiagent_fishing.brains.ppo_brain import PPOBrain, ObsConfig
+from multiagent_fishing.brains.tarmac_brain import TarMACBrain
 from multiagent_fishing.training.ppo import load_params
 
 FILE_PATH = "datasets/gebco_2026_n55.0_s35.0_w-135.0_e-118.0.nc"
@@ -48,12 +51,23 @@ BIOMASS_SEED = 42
 
 
 class Greedy:
-    """Wraps a PPOBrain so it always takes its most likely action."""
+    """Wraps a learned brain so it always takes its most likely action.
+
+    Forwards the history methods and uses_history flag, so the rollout
+    passes the brain its observation history, as it does for the PPOBrain.
+    """
     def __init__(self, brain):
         self.brain = brain
+        self.uses_history = getattr(brain, "uses_history", False)
 
-    def get_action_jax(self, params, state, cfg, rng):
-        out = self.brain.get_action_greedy(params, state, cfg, rng)
+    def new_history(self, state):
+        return self.brain.new_history(state)
+
+    def push_history(self, hist, next_state, done):
+        return self.brain.push_history(hist, next_state, done)
+
+    def get_action_jax(self, params, hist, cfg, rng):
+        out = self.brain.get_action_greedy(params, hist, cfg, rng)
         return BrainOutput(out.action, out.log_prob, out.raw_action)
 
 
@@ -86,11 +100,23 @@ def make_brain(spec, team, env, map_data, greedy):
         return (BasicPoacherBrain(map_data) if team == POACHER else BasicPatrolBrain(map_data)), None
     if spec == "dummy":
         return (DummyPoacherBrain() if team == POACHER else DummyPatrolBrain()), None
+
     ckpt = load_params(spec)
     if team not in ckpt["params"]:
         raise SystemExit(f"{spec} has no trained {team} team (it was trained with that team fixed)")
-    obs_cfg = ObsConfig(**ckpt["meta"].get("obs_cfg", {}))
-    brain = PPOBrain(env, team, obs_cfg)
+    meta = ckpt["meta"]
+    args = meta.get("args", {})
+    obs_cfg = ObsConfig(**meta.get("obs_cfg", {}))
+    # Checkpoints from before history stacking have no k_frames saved, so default to 1 (no history).
+    k_frames = meta.get("k_frames", args.get("k_frames", 1))
+
+    if meta.get("model") == "tarmac":
+        # Message and key sizes were saved in the training args; the old defaults are 8.
+        brain = TarMACBrain(env, team, obs_cfg, k_frames=k_frames,
+                            msg_dim=args.get("msg_dim", 8), key_dim=args.get("key_dim", 8))
+    else:
+        brain = PPOBrain(env, team, obs_cfg, k_frames=k_frames)
+
     return (Greedy(brain) if greedy else brain), ckpt["params"][team]
 
 
@@ -164,7 +190,12 @@ def main():
         store = GameStore.from_rollout(small, map_data, env_cfg, meta={"run": name})
         out = Path("datasets/jax_runs") / f"{name}.npz"
         store.save(out)
-        print(f"Saved {len(store.games)} games to {out}\nWatch them with: uv run tools/jax_playback.py {out}")
+        playback_cmd = f"uv run tools/jax_playback.py {out.as_posix()}"
+        print(f"\nSaved {len(store.games)} games to {out}")
+        print("\nTo watch the games, run:")
+        print(f"  {playback_cmd}")
+    else:
+        print("\n(Add --save to write games for playback)")
 
 
 if __name__ == "__main__":

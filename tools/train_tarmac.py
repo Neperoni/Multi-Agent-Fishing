@@ -4,6 +4,7 @@ Train both teams with TarMAC-style learned messages on top of PPO.
 Run from the repo root:
     uv run tools/train_tarmac.py --run-name tarmac/f6_p3_test --iterations 20 --num-envs 64 --horizon 64 --no-record
     uv run tools/train_tarmac.py --run-name tarmac/f6_p3_C0_R0_cap10_S0_L1_s0 --seed 0
+    uv run tools/train_tarmac.py --run-name tarmac/k4_test --k-frames 4
 
 Outputs:
     checkpoints/<run-name>/tarmac_iter_XXXX.pkl   network weights for both teams
@@ -21,7 +22,7 @@ import jax.numpy as jnp
 import multiagent_fishing as mf
 from multiagent_fishing.jax_sim.maps import JaxMap, jax_nav_to_specific_port
 from multiagent_fishing.jax_sim.env import FishingEnv, EnvConfig, POACHER, PATROL
-from multiagent_fishing.jax_sim.rollout import make_rollout_fn, make_training_rollout_fn
+from multiagent_fishing.jax_sim.rollout import make_training_rollout_fn
 from multiagent_fishing.jax_sim.game_store import GameStore
 from multiagent_fishing.brains.dummy_brain import DummyPoacherBrain, DummyPatrolBrain
 from multiagent_fishing.brains.basic_brain import BasicPoacherBrain, BasicPatrolBrain
@@ -66,6 +67,8 @@ def parse_args():
     a.add_argument("--no-communication", action="store_true", help="rule-based sharing off")
     a.add_argument("--key-dim", type=int, default=8, help="TarMAC attention key size")
     a.add_argument("--msg-dim", type=int, default=8, help="TarMAC message size")
+    a.add_argument("--k-frames", type=int, default=1,
+                   help="observation history length (frames stacked). 1 = no history")
     # Training
     a.add_argument("--fixed", choices=[POACHER, PATROL], default=None)
     a.add_argument("--opponent", choices=["basic", "dummy"], default="basic")
@@ -107,10 +110,17 @@ def main():
 
     nets, params, opt_states, updates = {}, {}, {}, {}
     key = jax.random.PRNGKey(args.seed)
-    resumed = load_params(args.resume)["params"] if args.resume else {}
+    resumed_ckpt = load_params(args.resume) if args.resume else None
+    if resumed_ckpt is not None:
+        ckpt_k = resumed_ckpt["meta"].get("k_frames", 1)
+        if ckpt_k != args.k_frames:
+            raise SystemExit(f"--resume checkpoint was trained with k_frames={ckpt_k}, "
+                             f"but --k-frames is {args.k_frames}. Use the same value or start a new run.")
+    resumed = resumed_ckpt["params"] if resumed_ckpt is not None else {}
     for team in (POACHER, PATROL):
         if team in learning:
-            brain = TarMACBrain(env, team, obs_cfg, msg_dim=args.msg_dim, key_dim=args.key_dim)
+            brain = TarMACBrain(env, team, obs_cfg, k_frames=args.k_frames,
+                                msg_dim=args.msg_dim, key_dim=args.key_dim)
             key, k = jax.random.split(key)
             nets[team] = brain
             params[team] = resumed.get(team) or brain.init(k)
@@ -120,12 +130,16 @@ def main():
             nets[team] = hand_coded[team]
             params[team] = None
     fixed_note = f" | fixed: {args.fixed} ({args.opponent})" if args.fixed else ""
-    print(f"TarMAC | learning teams: {learning} | rule-based communication: {obs_cfg.communication}{fixed_note}")
+    history_note = f" | k_frames: {args.k_frames}" if args.k_frames > 1 else ""
+    print(f"TarMAC | learning teams: {learning} | rule-based communication: "
+          f"{obs_cfg.communication}{fixed_note}{history_note}")
 
+    # ------------------------------------------------------------ rollout
+    # carry = (states, hists). Random start times are applied inside reset,
+    # so each game's observation history matches its starting time.
     reset, rollout = make_training_rollout_fn(env, nets, args.num_envs, args.horizon)
     key, k, k_t = jax.random.split(key, 3)
-    states = reset(k)
-    states = states._replace(t=jax.random.randint(k_t, states.t.shape, 0, env_cfg.max_steps).astype(states.t.dtype))
+    carry = reset(k, k_t)
 
     # ------------------------------------------------------------ training loop
     log_path = out_dir / "log.csv"
@@ -136,7 +150,8 @@ def main():
 
     for it in range(1, args.iterations + 1):
         key, k_roll = jax.random.split(key)
-        states_next, traj = rollout(params, states, k_roll)
+        carry_next, traj = rollout(params, carry, k_roll)
+        states_next = carry_next[0]          # the update uses these for bootstrap values
 
         row = {"iter": it, "env_steps": it * steps_per_iter}
 
@@ -162,7 +177,7 @@ def main():
             key, k_up = jax.random.split(key)
             params[team], opt_states[team], m = updates[team](params[team], opt_states[team], train_traj, states_next, k_up)
             row.update({f"{team}_{name}": float(v) for name, v in m.items()})
-        states = states_next
+        carry = carry_next
 
         info = traj["info"]
         per_k = 1000.0 / steps_per_iter
@@ -194,7 +209,8 @@ def main():
 
         if it % args.save_every == 0 or it == args.iterations:
             save_params(out_dir / f"{PREFIX}_iter_{it:04d}.pkl", params,
-                        meta={"iter": it, "model": "tarmac", "args": vars(args), "obs_cfg": obs_cfg._asdict()})
+                        meta={"iter": it, "model": "tarmac", "args": vars(args),
+                              "obs_cfg": obs_cfg._asdict(), "k_frames": args.k_frames})
     log_file.close()
     print(f"Training log: {log_path}")
 
@@ -202,9 +218,9 @@ def main():
     if args.no_record:
         return
     print("Recording games with the final agents...")
-    record = make_rollout_fn(env, nets, num_envs=16, horizon=args.max_steps)
+    rec_reset, rec_rollout = make_training_rollout_fn(env, nets, num_envs=16, horizon=args.max_steps)
     key, k = jax.random.split(key)
-    traj = record(params, k)
+    _, traj = rec_rollout(params, rec_reset(k), k)
     store = GameStore.from_rollout(traj, map_data, env_cfg, meta={"run": args.run_name, "model": "tarmac"})
     store_path = Path("datasets/jax_runs") / f"{args.run_name.replace('/', '_')}.npz"
     store.save(store_path)

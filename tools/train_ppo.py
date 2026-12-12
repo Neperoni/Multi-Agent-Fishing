@@ -8,6 +8,7 @@ Run from the repo root:
     uv run tools/train_ppo.py --fixed patrol          # train fishing boats only, against the basic (hand-coded) patrols
     uv run tools/train_ppo.py --fixed patrol --opponent dummy   # ...or against the straight-line dummy patrols
     uv run tools/train_ppo.py --fixed patrol --resume checkpoints/<run>/iter_0100.pkl   # continue from earlier weights
+    uv run tools/train_ppo.py --k-frames 4            # actor sees the last 4 observations of each boat
 
 Compare trained teams with the hand-coded ones using tools/evaluate.py. See docs/PPO.md.
 
@@ -28,7 +29,7 @@ import numpy as np
 import multiagent_fishing as mf
 from multiagent_fishing.jax_sim.maps import JaxMap, jax_nav_to_specific_port
 from multiagent_fishing.jax_sim.env import FishingEnv, EnvConfig, POACHER, PATROL
-from multiagent_fishing.jax_sim.rollout import make_rollout_fn, make_training_rollout_fn
+from multiagent_fishing.jax_sim.rollout import make_training_rollout_fn
 from multiagent_fishing.jax_sim.game_store import GameStore
 from multiagent_fishing.brains.dummy_brain import DummyPoacherBrain, DummyPatrolBrain
 from multiagent_fishing.brains.basic_brain import BasicPoacherBrain, BasicPatrolBrain
@@ -69,12 +70,14 @@ def parse_args():
                    help="training aid: potential-based shaping that values fish on board more the closer the boat "
                         "is to its home port (does not change which strategy is best; 0 turns it off)")
     a.add_argument("--homing-taper", type=int, default=150,
-                help="iteration at which homing reaches 0 and stays off; 0 = constant (default 150)")
+                   help="iteration at which homing reaches 0 and stays off; 0 = constant (default 150)")
     a.add_argument("--shaping", type=float, default=0.0,
                    help="training aid: extra reward per fish caught at sea, faded to 0 (not part of the game rules)")
     a.add_argument("--shaping-fade", type=float, default=0.6,
                    help="fraction of the iterations over which --shaping fades to 0")
     a.add_argument("--no-communication", action="store_true", help="ablation: teammates share nothing")
+    a.add_argument("--k-frames", type=int, default=1,
+                   help="observation history length (frames stacked). 1 = no history, the baseline")
     a.add_argument("--fixed", choices=[POACHER, PATROL], default=None,
                    help="don't train this team; it plays with a hand-coded brain (see --opponent)")
     a.add_argument("--opponent", choices=["basic", "dummy"], default="basic",
@@ -120,7 +123,7 @@ def main():
     resumed = load_params(args.resume)["params"] if args.resume else {}
     for team in (POACHER, PATROL):
         if team in learning:
-            brain = PPOBrain(env, team, obs_cfg)
+            brain = PPOBrain(env, team, obs_cfg, k_frames=args.k_frames)
             key, k = jax.random.split(key)
             nets[team] = brain
             params[team] = resumed.get(team) or brain.init(k)
@@ -130,7 +133,8 @@ def main():
             nets[team] = hand_coded[team]
             params[team] = None
     fixed_note = f" | fixed: {args.fixed} ({args.opponent})" if args.fixed else ""
-    print(f"Learning teams: {learning} | communication: {obs_cfg.communication}{fixed_note}")
+    history_note = f" | k_frames: {args.k_frames}" if args.k_frames > 1 else ""
+    print(f"Learning teams: {learning} | communication: {obs_cfg.communication}{fixed_note}{history_note}")
 
     # ------------------------------------------------------------ homing schedule
     def homing_at(it):
@@ -148,12 +152,12 @@ def main():
     else:
         print("Homing shaping: off (--homing 0)")
 
+    # ------------------------------------------------------------ rollout
+    # carry = (states, hists). Random start times are applied inside reset,
+    # so each game's observation history matches its starting time.
     reset, rollout = make_training_rollout_fn(env, nets, args.num_envs, args.horizon)
     key, k, k_t = jax.random.split(key, 3)
-    states = reset(k)
-    # Start the parallel games at random points in time, so they don't all end (and all
-    # land their fish) on the same step. Otherwise every update sees the same phase of the game.
-    states = states._replace(t=jax.random.randint(k_t, states.t.shape, 0, env_cfg.max_steps).astype(states.t.dtype))
+    carry = reset(k, k_t)
 
     # ------------------------------------------------------------ training loop
     log_path = out_dir / "log.csv"
@@ -164,7 +168,8 @@ def main():
 
     for it in range(1, args.iterations + 1):
         key, k_roll = jax.random.split(key)
-        states_next, traj = rollout(params, states, k_roll)
+        carry_next, traj = rollout(params, carry, k_roll)
+        states_next = carry_next[0]          # the update uses these for bootstrap values
 
         row = {"iter": it, "env_steps": it * steps_per_iter}
 
@@ -199,7 +204,7 @@ def main():
             key, k_up = jax.random.split(key)
             params[team], opt_states[team], m = updates[team](params[team], opt_states[team], train_traj, states_next, k_up)
             row.update({f"{team}_{name}": float(v) for name, v in m.items()})
-        states = states_next
+        carry = carry_next
 
         # game statistics for this rollout (per 1,000 game steps)
         info = traj["info"]
@@ -232,7 +237,8 @@ def main():
 
         if it % args.save_every == 0 or it == args.iterations:
             save_params(out_dir / f"iter_{it:04d}.pkl", params,
-                        meta={"iter": it, "args": vars(args), "obs_cfg": obs_cfg._asdict()})
+                        meta={"iter": it, "args": vars(args), "obs_cfg": obs_cfg._asdict(),
+                              "k_frames": args.k_frames})
     log_file.close()
     print(f"Training log: {log_path}")
 
@@ -240,9 +246,9 @@ def main():
     if args.no_record:
         return
     print("Recording games with the final agents...")
-    record = make_rollout_fn(env, nets, num_envs=16, horizon=args.max_steps)
+    rec_reset, rec_rollout = make_training_rollout_fn(env, nets, num_envs=16, horizon=args.max_steps)
     key, k = jax.random.split(key)
-    traj = record(params, k)
+    _, traj = rec_rollout(params, rec_reset(k), k)
     store = GameStore.from_rollout(traj, map_data, env_cfg, meta={"run": args.run_name})
     store_path = Path("datasets/jax_runs") / f"{args.run_name}.npz"
     store.save(store_path)
