@@ -1,143 +1,240 @@
 # Multi-Agent Fishing
-**COMP4900I / COMP5801G — Final Project**  
+**COMP4900/5801 — Multi-Agent Reinforcement Learning, Carleton University — Final Project**
 *SWEEEEEEEEET*
 
 <img width="360" height="272" alt="cat_waving" src="https://github.com/user-attachments/assets/fa226d6d-997c-4e22-b1ab-da336e7ed1da" />
 
-Proposal video:
-https://youtu.be/5GxwH0rLSBs
+Proposal video: https://youtu.be/5GxwH0rLSBs
+
+Poachers vs patrol boats on the Pacific coast, both teams trained with multi-agent PPO in JAX.
+How the PPO code works: [`docs/PPO.md`](docs/PPO.md). Run all commands from the repo root.
 
 ---
 
-# 🌊 MARL Fishing Simulator Setup Guide
+## 1. Setup
 
-A multi-agent reinforcement learning simulation interface tracking fishing and patrol vessel interactions using Pygame, NumPy, and Xarray.
-
----
-
-## 🚀 Quick Start Instructions
-
-Follow these steps to configure your local Python environment and boot up the simulation viewer using **uv**.
-
-### 1. Install `uv`
-If you do not have `uv` installed on your machine yet, open your terminal (or PowerShell on Windows) and execute the appropriate platform command:
+### Install `uv`
 
 * **Windows (PowerShell):**
   ```powershell
-  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh | iex"
+  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
   ```
 * **macOS / Linux:**
   ```bash
-  curl -LsSf https://astral.sh | sh
+  curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
 
-*Restart your terminal window after installation finishes to ensure the `uv` command is available in your PATH.*
+Restart the terminal, then check with `uv --version`.
 
-### 2. Install the Virtual Environment
-Navigate into your project repository directory. Running `uv sync` will automatically read your `pyproject.toml` and `uv.lock` files, create the `.venv` directory, and install the exact correct package versions:
+### Get the code and install packages
 
 ```bash
-# Navigate to the project root
+git clone https://github.com/Neperoni/Multi-Agent-Fishing.git
 cd Multi-Agent-Fishing
-
-# Create the .venv and install all locked dependencies automatically
-uv sync
-
-
-## If it has issues finding the package you MAY need to run this (The period is necessary)
-uv pip install -e .
-
+git checkout ppo-training      # a fresh clone starts on main, which has no PPO code
+uv sync                        # creates .venv and installs JAX, pygame, etc. (first time: a few minutes)
 ```
 
-### 3. VS Code Workspace Integration
-Because **uv** names its environment `.venv`, VS Code will find it automatically. You just need to activate it:
+If `multiagent_fishing` is not found, run `uv pip install -e .` once.
 
-1. Open your project folder in VS Code.
-2. Press `Ctrl + Shift + P` (or `Cmd + Shift + P` on Mac) to open the Command Palette.
-3. Type and choose **`Python: Select Interpreter`**.
-4. Select the environment that points to your local **`.venv`** workspace directory.
+---
 
-### 4. Start the Simulation
+## 2. Quick test
 
-**Through VS Code:**
-Just run the `pygame_load_map.py` file like usual.
-
-**Through UV in a terminal:**
 ```bash
-uv run tools/pygame_load_map.py
+uv run tools/train_ppo.py --run-name quicktest --iterations 20 --num-envs 64 --horizon 64
+uv run tools/jax_playback.py datasets/jax_runs/quicktest.npz
 ```
 
+---
 
+## 3. Train
+
+```bash
+# Both teams learn together (standard game: 6 poachers vs 3 patrols, Z = 10, R = 0)
+uv run tools/train_ppo.py --run-name both --iterations 400 --num-envs 256
+
+# Only poachers learn, against scripted patrols
+uv run tools/train_ppo.py --run-name fish --iterations 400 --num-envs 256 --fixed patrol
+
+# Only patrols learn, against scripted poachers
+uv run tools/train_ppo.py --run-name patrol --iterations 400 --num-envs 256 --fixed poacher
+
+# Risk-ratio game with a different fleet
+uv run tools/train_ppo.py --run-name risk --catch-penalty 0 --risk 1 --num-poachers 8 --num-patrols 4
+
+# Long run, saving a checkpoint every 100 iterations
+uv run tools/train_ppo.py --run-name both2000 --iterations 2000 --num-envs 256 --save-every 100
+
+# Continue from a checkpoint
+uv run tools/train_ppo.py --run-name both_more --iterations 100 --resume checkpoints/both/iter_0400.pkl
+```
+
+All options: `uv run tools/train_ppo.py --help`.
+
+### Main options
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--run-name` | `ppo` | Folder name for checkpoints and the recording |
+| `--iterations` | 500 | Training rounds (play → judge → update) |
+| `--num-envs` | 1024 | Games played side by side (256 for the report's runs; lower is faster on a laptop) |
+| `--horizon` | 128 | Steps played per iteration before each update |
+| `--num-poachers`, `--num-patrols` | 6, 3 | Fleet sizes |
+| `--catch-penalty` (Z) | 10 | Poacher's fixed penalty when caught with fish |
+| `--risk` (R) | 0 | Extra poacher penalty per fish taken |
+| `--capture-reward` (C) | 10 | Patrol's points per capture |
+| `--empty-stop-penalty` (S) | 2 | Patrol's penalty for stopping a boat with no fish |
+| `--landing-reward` (F) | 1 | Points per fish landed |
+| `--fixed poacher` / `--fixed patrol` | — | Keep that team scripted; only the other learns |
+| `--no-communication` | off | Ablation: teammates share nothing |
+| `--homing` | 0.5 | Strength of the training-only homing bonus (0 turns it off) |
+| `--homing-taper` | 150 | Iteration by which the homing bonus fades to 0 |
+| `--save-every` | 50 | Checkpoint frequency |
+| `--no-record` | off | Skip recording 16 games at the end |
+| `--resume` | — | Checkpoint `.pkl` to continue from |
+| `--seed` | 0 | Random seed |
+
+### TarMAC (learned messages)
+
+Learned messages between teammates on top of PPO:
+
+```bash
+uv run tools/train_tarmac.py --run-name tarmac/f6_p3_test --iterations 20 --num-envs 64 --horizon 64 --no-record
+```
 
 ---
 
-## 🎮 Controls
+## 4. Test trained teams
 
-Once the viewport initializes, you can control map parameters and toggle interactive telemetry displays using your keyboard and mouse:
+Each team can be `basic` (scripted), `dummy`, or a checkpoint `.pkl`.
 
-* **Movement Matrix:** **Left-Click and Drag** or Hold **`W, A, S, D`** (or Arrow Keys) to pan the camera.
-* **Camera Scaling:** Use your **Mouse Scroll Wheel** to zoom the camera.
-* **Biomass Density Overlay:** Press **`H`** to toggle heat-mapped fish concentrations.
-* **Global Text Labels:** Press **`L`** to quickly hide or show map labels.
-* **Reset Position:** Press **`R`** to instantly snap the camera frame back to its original view.
-* **Pause Simulation:** Press **`Spacebar`** to pause the simulation.
-* **Measuring Ruler Tool:** **Right-Click and Drag** your cursor between any two points to show distance (km) and compass bearing degrees (°).
+```bash
+# Scripted vs scripted (baseline)
+uv run tools/evaluate.py --poacher basic --patrol basic
 
+# Learned poachers vs scripted patrols
+uv run tools/evaluate.py --poacher checkpoints/both/iter_0400.pkl --patrol basic
 
-## Terrain Data
+# Learned vs learned, and save the games to watch
+uv run tools/evaluate.py --poacher checkpoints/both/iter_0400.pkl --patrol checkpoints/both/iter_0400.pkl --save
 
-### Canadian Government data 
-* **Source:** [Open Government Canada](https://canada.ca)
-* **Details:** 10m resolution (7 GB file size).
-* **Status:** Unused
+# Append the result as a row to a CSV
+uv run tools/evaluate.py --poacher basic --patrol checkpoints/both/iter_0400.pkl --csv results.csv --label "6v3 learned patrols"
+```
 
-### Gebco Data
-* **Source:** GEBCO 2026 Dataset (15 arc-second intervals)
-* **User-Defined Area Bounds:** North 55.0 to South 35.0 | West -135.0 to East -118.0
-* **Attribution Requirement:**
-  > GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. [doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa](https://doi.org)
+Use the same game settings the checkpoint was trained with, e.g. `checkpoints/boats/` used the risk-ratio game:
+
+```bash
+uv run tools/evaluate.py --poacher checkpoints/boats/f6_p3_s0/iter_0400.pkl --patrol checkpoints/boats/f6_p3_s0/iter_0400.pkl --catch-penalty 0 --risk 1 --save
+```
 
 ---
 
-## Ports & Harbor Mechanics
+## 5. Watch games
 
-### Port Locations
-* data generated via AI, seems reasonable but no guarantee of veracity.
+Recordings (`.npz`) are saved at the end of each `train_ppo.py` run and by `evaluate.py --save`, in `datasets/jax_runs/`.
 
-### Vessel Spawn Logic
-* Vessels are assigned a permanent **home harbor**.
-* **Cycle:** Spawn at home harbor $\rightarrow$ Transit to hotspot $\rightarrow$ Fish $\rightarrow$ Return to home harbor.
-* To prevent spawn-camping issues, consecutive new boats cycle through different starting harbors.
+```bash
+uv run tools/jax_playback.py datasets/jax_runs/both.npz
+```
+
+| Key | Action |
+|---|---|
+| `SPACE` | Play / pause |
+| `[` / `]` | Slower / faster |
+| `,` / `.` | Step back / forward one frame |
+| `HOME` / `END` | Jump to start / end |
+| `H` / `J` / `K` | Overlays (e.g. fish density) |
+| `F` | Flow view |
+| `L` | Labels on/off |
+| `R` | Fit the map to the window |
+| `ESC` | Quit |
+
+**Without a window:**
+
+```bash
+uv run tools/gif_jax_playback.py datasets/jax_runs/both.npz both.gif   # save a game as a GIF
+uv run tools/frame_jax_playback.py map.png                              # one high-resolution frame
+```
+
+**Scripted teams only:** `uv run tools/jax_basic_replay.py`, then
+`uv run tools/jax_playback.py datasets/jax_runs/basic.npz`.
 
 ---
 
-## Research & Simulation Parameters
+## 6. Experiments: sweeps, ablations, long runs
 
-### Agent Movement & Timings
+Rerunning a command skips finished runs; `--dry-run` lists runs without starting them.
 
-#### Commercial Fishing Boats
-* **Transit Speed:** 18–25 km/h
-* **Fishing Speed:** 5–11 km/h
-* **Timeline:** 3-hour transit to hotspot $\rightarrow$ 8-hour fishing window
+```bash
+# Fleet size: 4–12 poachers × 2–4 patrols, 4 runs at a time
+uv run tools/sweep.py --name boats --jobs 4
 
-#### Patrol Boats
-* **Transit Speed:** 45–48 km/h
-* **Deployable Dinghies:** 65 km/h max speed
-* **Vision:** 20 km radar radius
+# Risk tolerance: poachers' R × patrols' S
+uv run tools/sweep.py --name risk --catch-penalty 0 --risk 0.5 1 2 --empty-stop-penalty 0 2 5 10
+
+# Repeat every combination with several seeds
+uv run tools/sweep.py --name boats --seeds 0 1 2
+
+# Ablations: full method vs no communication vs no empty-stop penalty, 3 seeds
+uv run tools/ablation.py
+
+# One long run (2,000 iterations), then learned vs learned
+uv run tools/long_ppo.py
+
+# Poachers rewarded only for fish (no penalties), 1,000 iterations
+uv run tools/maximum_fish_ppo.py
+```
+
+Results go to `sweeps/<name>/results.csv`, with logs in `sweeps/<name>/logs/`.
 
 ---
 
-## Fishing Hotspots
+## 7. Analysis and figures
 
-### Geographic Characteristics
-* **Location:** Located 50–80 km offshore where the continental shelf drops off, creating nutrient-rich upwelling.
-* **Target Species:** Salmon, Halibut, Tuna.
-* **Dimensions:** Zones span roughly 5–20 km across and follow the natural curvature of the coastline.
-* **Depth Profiles (Inferred from Global Fishing Watch data):**
-  * Primary depth: 100–150 meters (a few kilometers inland from the continental shelf edge).
-  * Deep-water exceptions: Around 500 meters, still on the continental shelf. (likely corresponding to specific gear or species).
+### Checkpoint tests over a long run
 
-### Notable Hotspots
-* **La Perouse Bank:** 35–50 km offshore.
-* **Cape Scott Deep Ocean:** 40–60 km offshore.
-* **Tang.ɢwan — ḥačxʷiqak — Tsig̱is (Deep Offshore Marine Protected Area):** 80–150 km offshore.
+```bash
+uv run tools/plot_long_run.py --run both2000                 # training curves only (seconds)
+uv run tools/plot_long_run.py --run both2000 --evaluate      # also test every checkpoint
+uv run tools/plot_long_run.py --run risk --evaluate -- --catch-penalty 0 --risk 1   # non-default game
+```
+
+Output: `plots/<run>/training_curves.png`, `checkpoint_tests.csv`, `checkpoint_tests.png`.
+
+### Movement analysis
+
+```bash
+uv run tools/analyze_movement.py basic=datasets/jax_runs/basic.npz learned=datasets/jax_runs/eval_both_vs_both.npz
+```
+
+Output (in `analysis/` by default): `summary.csv`, `heatmaps.png`, `reaction.png`,
+`trips.png`, `clusters.csv`.
+
+---
+
+## 8. Where things are saved
+
+| Folder | Contents | Made by |
+|---|---|---|
+| `checkpoints/<run>/iter_XXXX.pkl` | Trained weights for both teams | `train_ppo.py` |
+| `checkpoints/<run>/log.csv` | Training curves (one row per iteration) | `train_ppo.py` |
+| `datasets/jax_runs/*.npz` | Game recordings for playback | `train_ppo.py`, `evaluate.py --save` |
+| `sweeps/<name>/results.csv` | Sweep / ablation results | `sweep.py`, `ablation.py`, `long_ppo.py` |
+| `plots/<run>/` | Checkpoint-test figures | `plot_long_run.py` |
+| `analysis/` | Movement analysis | `analyze_movement.py` |
+
+---
+
+## 9. Code map
+
+| File | What it does |
+|---|---|
+| `src/multiagent_fishing/jax_sim/env.py` | The game rules: movement, fishing, captures, landings, points |
+| `src/multiagent_fishing/jax_sim/rollout.py` | Plays many games at once and records every decision |
+| `src/multiagent_fishing/brains/ppo_brain.py` | Actor and critic networks, what each boat sees, picking actions |
+| `src/multiagent_fishing/training/ppo.py` | PPO: advantages (GAE), clipped loss, weight updates |
+| `tools/train_ppo.py` | Training loop, homing bonus, checkpoints, logging |
+| `tools/evaluate.py` | Plays any two teams against each other |
+| `tools/jax_playback.py` | Replay viewer (pygame) |
