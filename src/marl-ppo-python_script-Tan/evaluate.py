@@ -23,7 +23,7 @@ for k in ("patrol", "fisher"):
 
 
 def policy(team, kind):
-    """Returns a function that picks a move, either at random or with the trained actor."""
+    # Returns a function that picks a move, either at random or with the trained actor.
     def act(agent, o):
         if kind == "random":
             return np.random.randint(env.n_actions)
@@ -34,7 +34,7 @@ def policy(team, kind):
 
 
 def run(patrol_kind, fisher_kind, episodes=300, render=False):
-    """Play some games and return the average catches and fishing turns per game."""
+    # Play some games and return the average catches and fishing turns per game.
     pol = {"patrol": policy("patrol", patrol_kind), "fisher": policy("fisher", fisher_kind)}
     caught, fished = [], []
     for ep in range(episodes):

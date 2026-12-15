@@ -52,7 +52,7 @@ class FishingPatrolEnv:
         return 3 * len(self.possible_agents) + 1
 
     def reset(self, seed=None):
-        """Start a new game and return what each boat sees."""
+        # Start a new game and return what each boat sees.
         if seed is not None:
             self.rng = np.random.default_rng(seed)
         self.t = 0
@@ -68,7 +68,7 @@ class FishingPatrolEnv:
         return self._all_obs(), {a: {} for a in self.possible_agents}
 
     def step(self, actions):
-        """Play one turn. actions is a dict like {"patrol_0": 2, "fisher_1": 0, ...}."""
+        # Play one turn. actions is a dict like {"patrol_0": 2, "fisher_1": 0, ...}.
         self.t += 1
         rewards = {a: 0.0 for a in self.possible_agents}
         terminations = {a: False for a in self.possible_agents}
@@ -122,7 +122,7 @@ class FishingPatrolEnv:
         return self._all_obs(), rewards, terminations, truncations, infos
 
     def observe(self, agent):
-        """What one boat sees. Everything is measured from that boat's own position."""
+        # What one boat sees. Everything is measured from that boat's own position.
         # Divide by the grid size so the numbers stay between -1 and 1
         scale = self.G - 1
         me = self.pos[agent]
@@ -139,7 +139,7 @@ class FishingPatrolEnv:
         return np.concatenate(feats).astype(np.float32)
 
     def state(self):
-        """The whole board. Only the critic uses this during training, the boats never see it."""
+        # The whole board. Only the critic uses this during training, the boats never see it.
         scale = self.G - 1
         feats = []
         for a in self.possible_agents:
@@ -154,7 +154,7 @@ class FishingPatrolEnv:
         return bool((self.hotspots == p).all(axis=1).any())
 
     def render(self):
-        """Print the board. P = patrol, F = fisher, ~ = fishing spot, * = two boats on one cell."""
+        # Print the board. P = patrol, F = fisher, ~ = fishing spot, * = two boats on one cell.
         grid = [["." for _ in range(self.G)] for _ in range(self.G)]
         for r, c in self.hotspots:
             grid[r][c] = "~"

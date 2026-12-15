@@ -81,7 +81,7 @@ class TeamPPO:
 
     @torch.no_grad()
     def act(self, obs, state, greedy=False):
-        """Pick a move for every boat on the team. No learning happens here."""
+        # Pick a move for every boat on the team. No learning happens here.
         logits = self.actor(torch.as_tensor(obs))
         dist = Categorical(logits=logits)
         # During training we pick moves at random using the actor's probabilities.
@@ -119,7 +119,7 @@ class TeamPPO:
         return adv, returns
 
     def update(self, buf, last_values):
-        """Learn from the buffer: good moves get more likely, bad ones less likely."""
+        # Learn from the buffer: good moves get more likely, bad ones less likely.
         adv, ret = self.compute_gae(buf, last_values)
 
         # Drop rows where the boat was already out (e.g. a fisher that got caught),
