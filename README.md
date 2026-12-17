@@ -15,6 +15,12 @@ A multi-agent reinforcement learning simulation interface tracking fishing and p
 
 ---
 
+# PPO Setup Guide
+
+Applying Simulator environment with MARL-PPO, it is in the PPO-Training Branch 
+
+---
+
 ## 🚀 Quick Start Instructions
 
 Follow these steps to configure your local Python environment and boot up the simulation viewer using **uv**.
